@@ -481,3 +481,12 @@ destino: en/index.html
 + 'Could not copy'
 - '. El exceso es lo que fija el pH final.'
 + '. The excess is what sets the final pH.'
+
+# Créditos
+- ><b>Créditos.</b> Herramienta desarrollada con la colaboración de Rocío Díaz-Puertas.<
++ ><b>Credits.</b> Developed in collaboration with Rocío Díaz-Puertas.<
+~ Rocío Díaz-Puertas
+
+# Imagen al compartir el enlace
+- github.io/calculadora-cuonps/tarjeta.png
++ github.io/calculadora-cuonps/en/tarjeta.png

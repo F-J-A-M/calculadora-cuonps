@@ -26,8 +26,8 @@ el volumen, y devuelve todo lo que hay que pesar, medir y anotar.
 Admite síntesis con extracto vegetal: hay campos para el volumen de extracto y
 para la base que consume (en mmol de OH⁻ por mL), de modo que el pH estimado
 tenga en cuenta ese consumo. Ese dato sale de la curva de valoración del extracto
-con NaOH; mientras no se introduzca, la página avisa de que la estimación de pH
-se queda corta.
+con NaOH; mientras no se introduzca, la página avisa de que el pH estimado saldrá
+más alto que el real.
 
 ## Cómo se usa
 
@@ -92,7 +92,8 @@ exactamente el mismo en los dos idiomas.
 
 - `traduccion/ingles.txt` es la tabla de traducción: dice de qué archivo sale, a
   cuál va y, línea a línea, qué texto español (`-`) se cambia por qué texto
-  inglés (`+`). Con `~` se marca lo que debe quedarse en español.
+  inglés (`+`). Con `~` se marca lo que debe quedarse en español. Los textos
+  `L('español','inglés')` ya van en los dos idiomas y no se tocan.
 - `python3 traduccion/generar.py` rehace la página en inglés; `--revisar` solo
   comprueba que está al día y falla si no lo está.
 
@@ -110,7 +111,13 @@ todas las versiones; cada versión publicada tiene además el suyo. El depósito
 lleva el título en los dos idiomas (CuONP Synthesis Calculator / Calculadora de síntesis de CuONPs), porque la
 página inglesa cita la herramienta con su nombre en inglés.
 
-`tarjeta.png` es la imagen que aparece al compartir el enlace.
+`tarjeta.png` es la imagen que aparece al compartir el enlace; la de la página
+inglesa está en `en/tarjeta.png`.
+
+## Créditos
+
+Herramienta de Francisco Javier Álvarez-Martínez, desarrollada con la
+colaboración de Rocío Díaz-Puertas.
 
 ## Licencia
 

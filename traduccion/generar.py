@@ -13,7 +13,9 @@ es el mismo en los dos idiomas y solo cambian los textos. Formato:
     + texto en inglés
     ~ texto en español que debe quedarse como está
 
-Las líneas en blanco y las que empiezan por # se ignoran. Si un texto de la
+Las líneas en blanco y las que empiezan por # se ignoran. En las llamadas
+L('español','inglés'), que dan las figuras y el artículo en el idioma que elija
+cada persona, el texto español no se toca. Si un texto de la
 tabla ya no está en la página, el programa se para y dice cuál: hay que
 actualizar la tabla. Al final avisa de lo que parezca seguir en español.
 """
@@ -50,12 +52,40 @@ def leer(tabla):
     return cab, pares, fijos
 
 
+def bilingues(texto):
+    """Dónde está el texto español de cada L('español','inglés'), que no se toca."""
+    zonas = []
+    for m in re.finditer(r"\bLg?\((?=['`])", texto):
+        i, dentro = m.end(), []  # lo que hay abierto: comillas, paréntesis, llaves
+        while i < len(texto):
+            c = texto[i]
+            if dentro and dentro[-1] in "'\"`":
+                if c == "\\":
+                    i += 1
+                elif c == dentro[-1]:
+                    dentro.pop()
+                elif dentro[-1] == "`" and texto.startswith("${", i):
+                    dentro.append("{")
+                    i += 1
+            elif c in "'\"`([{":
+                dentro.append(c)
+            elif c == "," and not dentro:
+                break
+            elif c in ")]}":
+                dentro.pop()
+            i += 1
+        zonas.append((m.end(), i))
+    return zonas
+
+
 def traducir(texto, pares, nombre):
     """Sustituye en una sola pasada, primero los textos más largos."""
-    usados = set()
+    usados, zonas = set(), bilingues(texto)
     patron = re.compile("|".join(re.escape(e) for e in sorted(pares, key=len, reverse=True)))
 
     def cambia(m):
+        if any(a < m.end() and m.start() < b for a, b in zonas):
+            return m[0]
         usados.add(m[0])
         return pares[m[0]]
 
@@ -74,8 +104,8 @@ def visible(texto, fijos):
     for f in fijos:
         texto = texto.replace(f, "")
     # los textos del artículo van en los dos idiomas: L('español','inglés')
-    texto = re.sub(r"\bL[g]?\('(?:[^'\\]|\\.)*'", "L(''", texto)
-    texto = re.sub(r"\bL[g]?\(`(?:[^`$]|\$(?!\{)|\$\{(?:[^{}`]|`[^`]*`|\{[^{}]*\})*\})*`", "L(``", texto)
+    for a, b in reversed(bilingues(texto)):
+        texto = texto[:a] + "''" + "\n" * texto.count("\n", a, b) + texto[b:]
     return texto
 
 
