@@ -4,6 +4,43 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Calculadora de síntesis de CuONPs</title>
+<meta name="description" content="Planifica síntesis de nanopartículas de óxido de cobre por precipitación: qué pesar, qué medir y qué anotar, con disoluciones madre, pH esperado, rendimiento y hoja de lote. Gratis, sin registro y sin que los datos salgan del navegador.">
+<link rel="canonical" href="https://f-j-a-m.github.io/calculadora-cuonps/">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://f-j-a-m.github.io/calculadora-cuonps/">
+<meta property="og:title" content="Calculadora de síntesis de CuONPs">
+<meta property="og:description" content="Planifica síntesis de nanopartículas de óxido de cobre por precipitación: qué pesar, qué medir y qué anotar, con disoluciones madre, pH esperado, rendimiento y hoja de lote. Gratis, sin registro y sin que los datos salgan del navegador.">
+<meta property="og:locale" content="es_ES">
+<meta property="og:image" content="https://f-j-a-m.github.io/calculadora-cuonps/tarjeta.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Calculadora de síntesis de CuONPs">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "WebApplication",
+ "name": "Calculadora de síntesis de CuONPs",
+ "url": "https://f-j-a-m.github.io/calculadora-cuonps/",
+ "description": "Planifica síntesis de nanopartículas de óxido de cobre por precipitación: qué pesar, qué medir y qué anotar, con disoluciones madre, pH esperado, rendimiento y hoja de lote. Gratis, sin registro y sin que los datos salgan del navegador.",
+ "inLanguage": "es",
+ "applicationCategory": "EducationalApplication",
+ "operatingSystem": "Any",
+ "isAccessibleForFree": true,
+ "license": "https://opensource.org/license/mit",
+ "offers": {
+  "@type": "Offer",
+  "price": "0",
+  "priceCurrency": "EUR"
+ },
+ "author": {
+  "@type": "Person",
+  "@id": "https://f-j-a-m.github.io/#person",
+  "name": "Francisco Javier Álvarez-Martínez",
+  "sameAs": "https://orcid.org/0000-0002-5275-1282"
+ }
+}
+</script>
 <meta name="claude:search" content="Calculadora para planificar síntesis de nanopartículas de óxido de cobre por precipitación con hidróxido sódico. Se indican el precursor, la concentración y el volumen, y devuelve las masas a pesar, el volumen de base, el reparto en fracciones, el óxido teórico, el pH final esperado, el reparto en tubos de centrífuga y la fuerza centrífuga en g. Incluye cálculo de rendimiento, pérdida de masa en mufla y una hoja de lote para el cuaderno. También llamada calculadora de nanopartículas, hoja de cálculo de síntesis o planificador de lote.">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
@@ -240,6 +277,13 @@ pre.sheet{background:var(--card);border:1px solid var(--line);border-radius:10px
    <p class="hint" style="margin:0 0 6px">El polvo seco se muele y se pesa en campana o con mascarilla FFP2.</p>
    <p class="hint" style="margin:0">Todos los sobrenadantes y aguas de lavado van al bidón de metales pesados. Nada al desagüe. Consulta las fichas de seguridad de tus proveedores y el procedimiento de residuos de tu laboratorio.</p>
   </div>
+  <div class="card" id="citar" style="margin-top:22px">
+   <h3 style="margin:0 0 8px;font-size:17px">Cómo citar</h3>
+   <p class="hint" style="margin:0 0 6px">Si te resulta útil en una publicación, cítala así:</p>
+   <p style="margin:0 0 14px;font-size:15px;overflow-wrap:anywhere" id="citaT">Álvarez-Martínez FJ. Calculadora de síntesis de CuONPs [aplicación web]. 2026. <a href="https://f-j-a-m.github.io/calculadora-cuonps/">https://f-j-a-m.github.io/calculadora-cuonps/</a></p>
+   <div class="row"><button type="button" class="ghost sm" data-cita="txt">Copiar la cita</button><button type="button" class="ghost sm" data-cita="bib">BibTeX</button><button type="button" class="ghost sm" data-cita="ris">RIS</button></div>
+  </div>
+  <p class="hint" style="margin:20px 0 0"><a href="https://f-j-a-m.github.io/" style="color:inherit">Francisco Javier Álvarez-Martínez</a> · Código abierto con <a style="color:inherit" href="LICENSE">licencia MIT</a>: esta página es un único archivo que puedes guardar, revisar y modificar.</p>
  </div>
 </section>
 
@@ -563,6 +607,28 @@ function start(d){
 window.claude?.hot?.snapshot?.(()=>({S}));
 if(window.claude?.hot?.ready)window.claude.hot.ready(start);else start({});
 }
+</script>
+<script>
+// Cómo citar. Cuando la herramienta tenga DOI en Zenodo, se pone en DOI (sin https://doi.org/) y cambia en todas partes.
+(function(){
+ var DOI='',TITULO='Calculadora de síntesis de CuONPs',WEB='https://f-j-a-m.github.io/calculadora-cuonps/',ANIO='2026',clave='AlvarezMartinez2026CuONPs',
+  dir=DOI?'https://doi.org/'+DOI:WEB,t=document.getElementById('citaT'),e=document.createElement('a'),
+  bib=['@misc{'+clave+',','  author = {Álvarez-Martínez, Francisco Javier},','  title = {{'+TITULO+'}},','  year = {'+ANIO+'},','  note = {Aplicación web},'].concat(DOI?['  doi = {'+DOI+'},']:[],['  url = {'+dir+'}','}','']).join('\n'),
+  ris=['TY  - COMP','AU  - Álvarez-Martínez, Francisco Javier','TI  - '+TITULO,'PY  - '+ANIO].concat(DOI?['DO  - '+DOI]:[],['UR  - '+dir,'ER  - ','']).join('\r\n');
+ e.href=dir;e.textContent=dir;e.style.color='inherit';
+ t.textContent='Álvarez-Martínez FJ. '+TITULO+' [aplicación web]. '+ANIO+'. ';t.appendChild(e);
+ document.getElementById('citar').addEventListener('click',function(ev){
+  var b=ev.target.closest('[data-cita]');if(!b)return;
+  if(b.dataset.cita==='txt'){
+   var o=b.textContent,fin=function(t){b.textContent=t;setTimeout(function(){b.textContent=o;},1800);};
+   navigator.clipboard.writeText(document.getElementById('citaT').textContent).then(function(){fin('Copiada');},function(){fin('No se ha podido copiar');});
+   return;
+  }
+  var a=document.createElement('a');
+  a.href=URL.createObjectURL(new Blob([b.dataset.cita==='bib'?bib:ris],{type:'text/plain;charset=utf-8'}));
+  a.download=clave+'.'+b.dataset.cita;a.click();setTimeout(function(){URL.revokeObjectURL(a.href);},1000);
+ });
+})();
 </script>
 </body>
 </html>
