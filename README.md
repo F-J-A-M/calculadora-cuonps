@@ -71,7 +71,7 @@ las disoluciones madre, número de tubos de centrífuga y fuerza centrífuga.
 
 ## Estructura
 
-Un único archivo, `index.html`, con el HTML, los estilos y el código dentro. No
+La herramienta es un único archivo, `index.html`, con el HTML, los estilos y el código dentro. No
 hay dependencias, ni instalación, ni paso de compilación: editar ese archivo y
 guardarlo es todo lo que hace falta para cambiar la herramienta.
 
@@ -82,3 +82,16 @@ disolverse, nitrato de cobre comburente y tóxico para los organismos acuáticos
 disoluciones a 98 °C, polvo seco que no debe inhalarse, residuos al bidón de
 metales pesados). No sustituyen a las fichas de seguridad de los proveedores ni
 al procedimiento de residuos de cada laboratorio.
+
+## Cómo citar
+
+Álvarez-Martínez FJ. Calculadora de síntesis de CuONPs [aplicación web]. 2026. <https://f-j-a-m.github.io/calculadora-cuonps/>
+
+La página ofrece la cita en texto, BibTeX y RIS. Sale de los datos que hay al
+final de `index.html`; si se publica en Zenodo, basta con poner el DOI en `DOI`.
+
+`tarjeta.png` es la imagen que aparece al compartir el enlace.
+
+## Licencia
+
+[MIT](LICENSE).
