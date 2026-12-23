@@ -1,0 +1,644 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CuONP Synthesis Calculator</title>
+<meta name="description" content="Plan copper oxide nanoparticle syntheses by precipitation: what to weigh, what to measure and what to record, with stock solutions, expected pH, yield and a batch sheet. Free, no sign-up, and your data never leave the browser.">
+<link rel="canonical" href="https://f-j-a-m.github.io/calculadora-cuonps/en/">
+<link rel="alternate" hreflang="es" href="https://f-j-a-m.github.io/calculadora-cuonps/">
+<link rel="alternate" hreflang="en" href="https://f-j-a-m.github.io/calculadora-cuonps/en/">
+<link rel="alternate" hreflang="x-default" href="https://f-j-a-m.github.io/calculadora-cuonps/en/">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://f-j-a-m.github.io/calculadora-cuonps/en/">
+<meta property="og:title" content="CuONP Synthesis Calculator">
+<meta property="og:description" content="Plan copper oxide nanoparticle syntheses by precipitation: what to weigh, what to measure and what to record, with stock solutions, expected pH, yield and a batch sheet. Free, no sign-up, and your data never leave the browser.">
+<meta property="og:locale" content="en_US">
+<meta property="og:image" content="https://f-j-a-m.github.io/calculadora-cuonps/tarjeta.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="CuONP Synthesis Calculator">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "WebApplication",
+ "name": "CuONP Synthesis Calculator",
+ "url": "https://f-j-a-m.github.io/calculadora-cuonps/en/",
+ "description": "Plan copper oxide nanoparticle syntheses by precipitation: what to weigh, what to measure and what to record, with stock solutions, expected pH, yield and a batch sheet. Free, no sign-up, and your data never leave the browser.",
+ "inLanguage": "en",
+ "applicationCategory": "EducationalApplication",
+ "operatingSystem": "Any",
+ "isAccessibleForFree": true,
+ "license": "https://opensource.org/license/mit",
+ "offers": {
+  "@type": "Offer",
+  "price": "0",
+  "priceCurrency": "EUR"
+ },
+ "author": {
+  "@type": "Person",
+  "@id": "https://f-j-a-m.github.io/#person",
+  "name": "Francisco Javier Álvarez-Martínez",
+  "sameAs": "https://orcid.org/0000-0002-5275-1282"
+ }
+}
+</script>
+<meta name="claude:search" content="Calculator for planning copper oxide nanoparticle syntheses by precipitation with sodium hydroxide. Enter the precursor, the concentration and the volume, and it returns the masses to weigh, the volume of base, how to split it into portions, the theoretical oxide, the expected final pH, the distribution in centrifuge tubes and the centrifugal force in g. It includes yield, furnace weight loss and a batch sheet for the lab notebook. Also known as nanoparticle calculator, synthesis worksheet or batch planner.">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f6efe7,#16100c);--ink:light-dark(#1d1410,#f4ece3);--deep:#16100c;--cream:#f6efe7;--cu:#cf7a45;--cu2:#a85a2c;--pat:#3fa08b;--line:light-dark(#d8c6b4,#3a2c22);--card:light-dark(#fffbf7,#1f1711);--mut:light-dark(#7a6555,#b09a88)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:'Space Grotesk',Inter,system-ui,sans-serif;font-weight:700;letter-spacing:-.01em}
+.band{padding-block:clamp(24px,3.4vw,52px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1240px;margin:0 auto}
+pre,.scroll{overflow-x:auto}
+code{overflow-wrap:anywhere}
+html{scroll-padding-top:16px}
+
+#hero{background:var(--deep);color:var(--cream)}
+#hero h1{font-size:clamp(32px,5vw,50px);line-height:1.05;margin:0 0 10px}
+#hero p{margin:0;max-width:60ch;color:#c9b4a2;font-size:17px}
+#hero .lang{font-size:14px;margin:0 0 14px}
+.lang a{color:inherit}
+.heroGrid{display:grid;gap:clamp(20px,3vw,40px);grid-template-columns:minmax(0,1fr)}
+@media(min-width:900px){.heroGrid{grid-template-columns:minmax(0,.95fr) minmax(0,1.1fr);align-items:end}}
+.rx{display:flex;gap:0;margin:26px 0 0;border-radius:8px;overflow:hidden;border:1px solid #3a2c22}
+.rx div{flex:1;padding:9px 10px;font-size:12px;color:#f4ece3;line-height:1.3}
+.card3{background:#1f1711;border:1px solid #3a2c22;border-radius:10px;padding:clamp(14px,2vw,20px)}
+.big{font-family:'Space Grotesk',sans-serif;font-size:clamp(26px,3.6vw,40px);line-height:1;color:var(--cu)}
+.stat span{font-size:12px;color:var(--mut);display:block;margin-top:4px}
+#hero .stat span{color:#b09a88}
+.stats{display:grid;gap:18px;grid-template-columns:repeat(auto-fit,minmax(130px,1fr))}
+
+.grid{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(165px,1fr))}
+label{display:block;font-size:13px;color:var(--mut);margin-bottom:5px}
+input,select,textarea,button{font:16px/1.4 Inter,system-ui,sans-serif}
+input,select,textarea{width:100%;padding:10px 11px;min-height:44px;background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:8px}
+input:focus,select:focus,textarea:focus,button:focus-visible{outline:2px solid var(--cu);outline-offset:1px}
+button{min-height:44px;padding:10px 16px;border-radius:8px;border:1px solid var(--cu2);background:var(--cu2);color:#fff;cursor:pointer;font-weight:600}
+button.ghost{background:transparent;color:var(--ink);border-color:var(--line)}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:clamp(14px,2vw,22px)}
+.hint{font-size:13px;color:var(--mut);margin:6px 0 0}
+.warn{color:var(--cu2);font-weight:600}
+:root[data-theme=dark] .warn{color:#e8a06a}
+table{border-collapse:collapse;width:100%;font-size:14px}
+th,td{text-align:left;padding:9px 10px;border-bottom:1px solid var(--line);font-variant-numeric:tabular-nums}
+th{font-size:12px;color:var(--mut);font-weight:600}
+tbody tr.sel{background:light-dark(#f7e8dc,#2a1d14)}
+.num{font-variant-numeric:tabular-nums}
+.chip{display:inline-block;padding:2px 8px;border-radius:999px;font-size:12px;font-weight:600;background:var(--cu);color:#fff}
+.chip.n{background:light-dark(#e6d5c4,#3a2c22);color:var(--ink)}
+.kv{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 14px;align-items:baseline}
+.kv dt{color:var(--mut);font-size:14px}
+.kv dd{margin:0;font-weight:600;font-variant-numeric:tabular-nums;text-align:right}
+.kv dd b{color:var(--cu2);font-size:17px}
+:root[data-theme=dark] .kv dd b{color:var(--cu)}
+pre.sheet{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px;font:13px/1.6 ui-monospace,SFMono-Regular,Menlo,monospace;white-space:pre;margin:0}
+.steps{display:grid;gap:6px}
+.step{display:grid;grid-template-columns:62px minmax(0,1fr) auto;gap:10px;align-items:center;padding:8px 10px;border:1px solid var(--line);border-radius:8px;font-size:14px}
+.step b{font-family:'Space Grotesk',sans-serif;color:var(--cu2)}
+:root[data-theme=dark] .step b{color:var(--cu)}
+@media(max-width:600px){
+ table{font-size:13px}
+ .stack thead{display:none}
+ .stack tr{display:grid;padding-block:10px}
+ .stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}
+ .stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal}
+ .stack td:empty{display:none}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+
+<section class="band" id="hero">
+ <div class="wrap heroGrid">
+  <div>
+   <p class="lang"><a href="../" hreflang="es" lang="es">Español</a></p>
+   <h1>CuONP Synthesis Calculator</h1>
+   <p>Enter the scale and it gives you what to weigh, the volume of base, how to split it into portions, the theoretical CuO and the expected pH. At the end, a batch sheet for the lab notebook.</p>
+   <div class="rx">
+    <div style="background:#1b6ea8">Blue<br><span style="opacity:.75">Cu(II) salt</span></div>
+    <div style="background:#6b4327">Brown<br><span style="opacity:.75">intermediate</span></div>
+    <div style="background:#0a0a0a">Black<br><span style="opacity:.75">CuO formed</span></div>
+   </div>
+  </div>
+  <div class="card3">
+   <div style="font-size:12px;color:#b09a88;margin-bottom:12px" id="heroLot">—</div>
+   <div class="stats">
+    <div class="stat"><b class="big" id="hCuO">—</b><span>Theoretical CuO</span></div>
+    <div class="stat"><b class="big" id="hNaOH">—</b><span>NaOH to add</span></div>
+    <div class="stat"><b class="big" id="hPH">—</b><span>Expected final pH</span></div>
+   </div>
+   <div style="border-top:1px solid #3a2c22;margin-top:16px;padding-top:14px">
+    <dl class="kv" id="heroKv"></dl>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section class="band">
+ <div class="wrap">
+  <h2 style="font-size:22px;margin:0 0 14px">1 · Shared conditions</h2>
+  <div class="card">
+   <div class="grid">
+    <div><label for="precursor">Precursor</label>
+     <select id="precursor">
+      <option value="241.60">Cu(NO₃)₂·3H₂O — 241.60 g/mol</option>
+      <option value="232.59">Cu(NO₃)₂·2.5H₂O — 232.59 g/mol</option>
+      <option value="249.68">CuSO₄·5H₂O — 249.68 g/mol</option>
+      <option value="170.48">CuCl₂·2H₂O — 170.48 g/mol</option>
+      <option value="199.65">Cu(CH₃COO)₂·H₂O — 199.65 g/mol</option>
+      <option value="otro">Other (enter the molar mass)</option>
+     </select></div>
+    <div><label for="mm">Molar mass of the precursor (g/mol)</label><input id="mm" type="number" step="any" min="1"></div>
+    <div><label for="cSal">Salt concentration (M)</label><input id="cSal" type="number" step="any" min="0"></div>
+    <div><label for="cNaOH">NaOH concentration (M)</label><input id="cNaOH" type="number" step="any" min="0"></div>
+    <div><label for="ratio">OH⁻ : Cu²⁺ ratio</label><input id="ratio" type="number" step="any" min="0"></div>
+    <div><label for="tAdd">Total addition time (s)</label><input id="tAdd" type="number" step="1" min="1"></div>
+   </div>
+   <p class="hint" id="shareNote"></p>
+  </div>
+
+  <h2 style="font-size:22px;margin:30px 0 14px">2 · Syntheses in the batch</h2>
+  <div class="card">
+   <p class="hint" style="margin:0 0 12px">One row per synthesis. Click a row to see its details below.</p>
+   <div class="scroll"><table id="tblRuns"></table></div>
+   <div class="row" style="margin-top:14px">
+    <button id="btnAdd">Add synthesis</button>
+    <button class="ghost" id="btnPreset">Load the P1/P2/P3 pilot</button>
+    <button class="ghost" id="btnClear">Clear</button>
+   </div>
+  </div>
+
+  <h2 style="font-size:22px;margin:30px 0 14px">3 · Stock solutions</h2>
+  <div class="card">
+   <div class="grid">
+    <div><label for="aforoSal">Volumetric flask for the salt (mL)</label><input id="aforoSal" type="number" step="any" min="1"></div>
+    <div><label for="aforoBase">Volumetric flask for the NaOH (mL)</label><input id="aforoBase" type="number" step="any" min="1"></div>
+    <div><label for="margen">Spare margin (%)</label><input id="margen" type="number" step="1" min="0" max="100"></div>
+   </div>
+   <div class="scroll" style="margin-top:14px"><table id="tblStock" class="stack"></table></div>
+   <p class="hint" id="stockNote"></p>
+  </div>
+ </div>
+</section>
+
+<section class="band" style="background:var(--deep);color:var(--cream)">
+ <div class="wrap">
+  <h2 style="font-size:clamp(24px,3vw,34px);margin:0 0 6px;color:var(--cream)" id="detTitle">Synthesis details</h2>
+  <p style="margin:0 0 22px;color:#c9b4a2" id="detSub"></p>
+  <div style="display:grid;gap:18px;grid-template-columns:minmax(0,1fr)">
+   <div class="card3">
+    <h3 style="margin:0 0 12px;font-size:17px;color:var(--cream)">Adding the NaOH in portions</h3>
+    <div class="steps" id="steps"></div>
+    <p class="hint" id="fracNote" style="color:#b09a88"></p>
+   </div>
+   <div class="card3">
+    <h3 style="margin:0 0 12px;font-size:17px;color:var(--cream)">Washing and centrifugation</h3>
+    <div class="grid">
+     <div><label for="rpm" style="color:#b09a88">Speed (rpm)</label><input id="rpm" type="number" step="100" min="100" style="background:#16100c;color:var(--cream);border-color:#3a2c22"></div>
+     <div><label for="radio" style="color:#b09a88">Rotor radius (cm)</label><input id="radio" type="number" step="any" min="1" style="background:#16100c;color:var(--cream);border-color:#3a2c22"></div>
+     <div><label for="tubo" style="color:#b09a88">Maximum fill per tube (mL)</label><input id="tubo" type="number" step="any" min="1" style="background:#16100c;color:var(--cream);border-color:#3a2c22"></div>
+    </div>
+    <dl class="kv" id="washKv" style="margin-top:14px"></dl>
+    <p class="hint" id="washNote" style="color:#b09a88"></p>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section class="band">
+ <div class="wrap">
+  <h2 style="font-size:22px;margin:0 0 14px">4 · After the synthesis</h2>
+  <div style="display:grid;gap:18px;grid-template-columns:repeat(auto-fit,minmax(280px,1fr))">
+   <div class="card">
+    <h3 style="margin:0 0 10px;font-size:17px">Yield</h3>
+    <div class="grid">
+     <div><label for="mVial">Empty vial (mg)</label><input id="mVial" type="number" step="any" min="0"></div>
+     <div><label for="mLleno">Vial with dry sample (mg)</label><input id="mLleno" type="number" step="any" min="0"></div>
+    </div>
+    <dl class="kv" id="yieldKv" style="margin-top:14px"></dl>
+    <p class="hint" id="yieldNote"></p>
+   </div>
+   <div class="card">
+    <h3 style="margin:0 0 10px;font-size:17px">Furnace weight loss</h3>
+    <div class="grid">
+     <div><label for="m0">Empty crucible m₀ (mg)</label><input id="m0" type="number" step="any" min="0"></div>
+     <div><label for="m1">After 105 °C m₁ (mg)</label><input id="m1" type="number" step="any" min="0"></div>
+     <div><label for="m2">After 400 °C m₂ (mg)</label><input id="m2" type="number" step="any" min="0"></div>
+    </div>
+    <dl class="kv" id="muflaKv" style="margin-top:14px"></dl>
+    <p class="hint" id="muflaNote"></p>
+   </div>
+   <div class="card">
+    <h3 style="margin:0 0 10px;font-size:17px">Supernatant for UV-vis</h3>
+    <div class="grid">
+     <div><label for="vSob">Volume to keep (mL)</label><input id="vSob" type="number" step="any" min="0"></div>
+     <div><label for="pctAcid">Final HNO₃ (% v/v)</label><input id="pctAcid" type="number" step="any" min="0" max="50"></div>
+    </div>
+    <dl class="kv" id="sobKv" style="margin-top:14px"></dl>
+    <p class="hint">Store at 4 °C. Copper that has not precipitated is measured later against a calibration curve of the salt itself.</p>
+   </div>
+  </div>
+
+  <h2 style="font-size:22px;margin:34px 0 14px">5 · Batch sheet</h2>
+  <div class="card">
+   <div class="grid" style="margin-bottom:14px">
+    <div><label for="lote">Batch code</label><input id="lote" type="text"></div>
+    <div><label for="oper">Operator</label><input id="oper" type="text"></div>
+    <div><label for="fecha">Date</label><input id="fecha" type="date"></div>
+   </div>
+   <pre class="sheet scroll" id="sheet"></pre>
+   <div class="row" style="margin-top:14px">
+    <button id="btnCopy">Copy batch sheet</button>
+    <span class="hint" id="copyMsg"></span>
+   </div>
+   <p class="hint">Paste it into the lab notebook or the protocol document. The dotted fields are filled in by hand during the synthesis.</p>
+  </div>
+
+  <div class="card" style="margin-top:30px">
+   <h3 style="margin:0 0 8px;font-size:17px">How it is calculated</h3>
+   <p class="hint" style="margin:0 0 8px"><b>Copper:</b> n(Cu) = C(salt) × V(salt). <b>Base:</b> n(OH⁻) = ratio × n(Cu), and V(NaOH) = n(OH⁻) / C(NaOH).</p>
+   <p class="hint" style="margin:0 0 8px"><b>Theoretical CuO:</b> n(Cu) × 79.55 g/mol, assuming all the copper precipitates and is converted to oxide.</p>
+   <p class="hint" style="margin:0 0 8px"><b>Expected final pH:</b> precipitation consumes 2 OH⁻ per Cu²⁺. The rest stays free: [OH⁻] = (n(OH⁻) − 2·n(Cu) − base consumed by the extract) / final V, and pH = 14 + log₁₀[OH⁻] at 25 °C. It is a starting estimate, not a substitute for measuring the pH.</p>
+   <p class="hint" style="margin:0 0 8px"><b>Centrifugal force:</b> RCF = 1.118 × 10⁻⁵ × r(cm) × rpm². Journals ask for g, not rpm.</p>
+   <p class="hint" style="margin:0 0 8px"><b>Yield:</b> dry mass / theoretical CuO × 100.</p>
+   <p class="hint" style="margin:0"><b>Furnace:</b> loss (%) = (m₁ − m₂) / (m₁ − m₀) × 100. Going from Cu(OH)₂ to CuO loses 18.5% of the mass, so the approximate residual Cu(OH)₂ is loss / 18.5 × 100.</p>
+  </div>
+
+  <div class="card" style="margin-top:22px;border-left:4px solid var(--cu)">
+   <h3 style="margin:0 0 8px;font-size:17px">Safety</h3>
+   <p class="hint" style="margin:0 0 6px">Concentrated NaOH is corrosive and releases heat as it dissolves: always add it to water, in an ice bath, wearing goggles, nitrile gloves and a lab coat.</p>
+   <p class="hint" style="margin:0 0 6px">Copper nitrate is an oxidizer and very toxic to aquatic life. Keep it away from organic matter and heat sources.</p>
+   <p class="hint" style="margin:0 0 6px">Handle solutions at 98 °C with tongs, and never open them with your face above them.</p>
+   <p class="hint" style="margin:0 0 6px">Grind and weigh the dry powder in a fume hood or wearing an FFP2 mask.</p>
+   <p class="hint" style="margin:0">All supernatants and washings go into the heavy-metal waste container. Nothing down the drain. Check your suppliers’ safety data sheets and your laboratory’s waste procedure.</p>
+  </div>
+  <div class="card" id="citar" style="margin-top:22px">
+   <h3 style="margin:0 0 8px;font-size:17px">How to cite</h3>
+   <p class="hint" style="margin:0 0 6px">If you find it useful in a publication, please cite it as:</p>
+   <p style="margin:0 0 14px;font-size:15px;overflow-wrap:anywhere" id="citaT">Álvarez-Martínez FJ. CuONP Synthesis Calculator [web application]. 2026. <a href="https://f-j-a-m.github.io/calculadora-cuonps/en/">https://f-j-a-m.github.io/calculadora-cuonps/en/</a></p>
+   <div class="row"><button type="button" class="ghost sm" data-cita="txt">Copy citation</button><button type="button" class="ghost sm" data-cita="bib">BibTeX</button><button type="button" class="ghost sm" data-cita="ris">RIS</button></div>
+  </div>
+  <p class="hint" style="margin:20px 0 0"><a href="https://f-j-a-m.github.io/en/" style="color:inherit">Francisco Javier Álvarez-Martínez</a> · Open source under the <a style="color:inherit" href="../LICENSE">MIT license</a>: this page is a single file you can save, inspect and modify.</p>
+ </div>
+</section>
+
+<script>
+{
+const M_CUO=79.55, M_NAOH=40.00;
+const DEF={
+ mm:241.60,precursor:'241.60',cSal:0.02,cNaOH:5,ratio:5,tAdd:60,
+ aforoSal:250,aforoBase:50,margen:10,
+ rpm:15000,radio:8,tubo:35,
+ mVial:'',mLleno:'',m0:'',m1:'',m2:'',vSob:10,pctAcid:2,
+ lote:'',oper:'',fecha:'',sel:0,
+ runs:[{cod:'P1',v:20,t:15,ext:0,base:0},{cod:'P2',v:100,t:15,ext:0,base:0},{cod:'P3',v:100,t:30,ext:0,base:0}]
+};
+let S=JSON.parse(JSON.stringify(DEF));
+let Mo=null;
+
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const num=v=>{const n=Number(v);return isFinite(n)?n:0};
+const f=(v,d=2)=>!isFinite(v)?'—':v.toLocaleString('en-US',{minimumFractionDigits:d,maximumFractionDigits:d});
+const fs=(v)=>!isFinite(v)?'—':v.toLocaleString('en-US',{maximumFractionDigits:v>=100?0:v>=10?1:v>=1?2:4});
+
+function calcRun(r){
+ const V=num(r.v)/1000;                    // L de disolución de sal
+ const nCu=num(S.cSal)*V*1000;             // mmol
+ const nOH=num(S.ratio)*nCu;               // mmol
+ const vNaOH=num(S.cNaOH)>0?nOH/num(S.cNaOH):NaN;  // mL
+ const cuo=nCu*M_CUO;                      // mg
+ const vExt=num(r.ext);
+ const ohExt=vExt*num(r.base);             // mmol consumidos por el extracto
+ const vFin=num(r.v)+(isFinite(vNaOH)?vNaOH:0)+vExt;
+ // sin concentración de base no hay volumen que añadir, así que no se puede estimar nada aguas abajo
+ const exceso=isFinite(vNaOH)?nOH-2*nCu-ohExt:NaN;  // mmol
+ const cOH=vFin>0?exceso/vFin:NaN;         // mol/L (mmol/mL = M)
+ const ph=cOH>0?14+Math.log10(cOH):NaN;
+ // fracciones
+ let n=Math.round((isFinite(vNaOH)?vNaOH*1000:0)/200);
+ n=Math.max(4,Math.min(12,n||4));
+ const vFrac=isFinite(vNaOH)?vNaOH*1000/n:NaN; // µL
+ const dt=num(S.tAdd)/n;
+ // tubos
+ const tubos=num(S.tubo)>0?Math.ceil(vFin/num(S.tubo)):NaN;
+ const vTubo=tubos>0?vFin/tubos:NaN;
+ return {...r,nCu,nOH,vNaOH,cuo,vExt,ohExt,vFin,exceso,cOH,ph,n,vFrac,dt,tubos,vTubo};
+}
+function build(){
+ const runs=(S.runs||[]).map(calcRun);
+ const totalSal=runs.reduce((s,r)=>s+num(r.v),0);
+ const totalBase=runs.reduce((s,r)=>s+(isFinite(r.vNaOH)?r.vNaOH:0),0);
+ const rcf=1.118e-5*num(S.radio)*Math.pow(num(S.rpm),2);
+ return {runs,totalSal,totalBase,rcf};
+}
+function sel(){
+ const i=Math.max(0,Math.min((Mo.runs.length||1)-1,num(S.sel)));
+ return Mo.runs[i]||null;
+}
+
+/* ---------- render ---------- */
+function drawRuns(){
+ const t=$('tblRuns');
+ const head='<thead><tr><th>Code</th><th>Salt V (mL)</th><th>Extract (mL)</th><th>Base consumed by extract (mmol/mL)</th><th>Reaction (min)</th><th>Cu (mmol)</th><th>NaOH</th><th>Theoretical CuO</th><th>Expected pH</th><th></th></tr></thead>';
+ const body=Mo.runs.map((r,i)=>'<tr class="'+(i===num(S.sel)?'sel':'')+'" data-i="'+i+'">'+
+  '<td><input data-k="cod" data-i="'+i+'" aria-label="Synthesis code, row '+(i+1)+'" type="text" value="'+esc(r.cod)+'" style="min-height:38px;padding:6px 8px"></td>'+
+  '<td><input data-k="v" data-i="'+i+'" aria-label="Volume of salt solution, in mL, row '+(i+1)+'" type="number" step="any" min="0" value="'+esc(r.v)+'" style="min-height:38px;padding:6px 8px"></td>'+
+  '<td><input data-k="ext" data-i="'+i+'" aria-label="Extract volume, in mL, row '+(i+1)+'" type="number" step="any" min="0" value="'+esc(r.ext)+'" style="min-height:38px;padding:6px 8px"></td>'+
+  '<td><input data-k="base" data-i="'+i+'" aria-label="Base consumed by the extract, in mmol per mL, row '+(i+1)+'" type="number" step="any" min="0" value="'+esc(r.base)+'" style="min-height:38px;padding:6px 8px"></td>'+
+  '<td><input data-k="t" data-i="'+i+'" aria-label="Reaction time, in minutes, row '+(i+1)+'" type="number" step="any" min="0" value="'+esc(r.t)+'" style="min-height:38px;padding:6px 8px"></td>'+
+  '<td class="num">'+fs(r.nCu)+'</td>'+
+  '<td class="num"><b>'+(r.vNaOH>=1?fs(r.vNaOH)+' mL':fs(r.vNaOH*1000)+' µL')+'</b></td>'+
+  '<td class="num">'+fs(r.cuo)+' mg</td>'+
+  '<td class="num">'+(isFinite(r.ph)?f(r.ph,2):'<span class="warn">no excess</span>')+'</td>'+
+  '<td><button class="ghost" data-del="'+i+'" title="Remove" style="min-height:36px;padding:4px 10px">×</button></td></tr>').join('');
+ t.innerHTML=head+'<tbody>'+(body||'<tr><td colspan="10">Add a synthesis.</td></tr>')+'</tbody>';
+ t.querySelectorAll('input').forEach(el=>{
+  el.addEventListener('input',e=>{
+   const i=+e.target.dataset.i,k=e.target.dataset.k;
+   S.runs[i][k]=k==='cod'?e.target.value:num(e.target.value);
+   save();refresh(k==='cod'?null:'runs');
+  });
+  el.addEventListener('focus',e=>{S.sel=+e.target.dataset.i;save();drawDetail();markSel()});
+ });
+ t.querySelectorAll('[data-del]').forEach(b=>b.addEventListener('click',e=>{
+  const i=+e.target.dataset.del;
+  S.runs.splice(i,1);
+  if(num(S.sel)>=S.runs.length)S.sel=Math.max(0,S.runs.length-1);
+  save();refresh();
+ }));
+ t.querySelectorAll('tbody tr').forEach(tr=>tr.addEventListener('click',e=>{
+  if(e.target.tagName==='INPUT'||e.target.tagName==='BUTTON')return;
+  S.sel=+tr.dataset.i;save();drawDetail();markSel();
+ }));
+}
+function markSel(){
+ document.querySelectorAll('#tblRuns tbody tr').forEach(tr=>tr.classList.toggle('sel',+tr.dataset.i===num(S.sel)));
+}
+function drawStock(){
+ const m=1+num(S.margen)/100;
+ const needSal=Mo.totalSal*m, needBase=Mo.totalBase*m;
+ const aSal=num(S.aforoSal), aBase=num(S.aforoBase);
+ const gSal=num(S.cSal)*aSal/1000*num(S.mm);
+ const gBase=num(S.cNaOH)*aBase/1000*M_NAOH;
+ $('tblStock').innerHTML='<thead><tr><th>Solution</th><th>What to weigh</th><th>Make up to</th><th>Needed for the batch</th><th>Enough?</th></tr></thead><tbody>'+
+  '<tr><td>Copper salt '+fs(num(S.cSal))+' M</td><td><b>'+f(gSal,4)+' g</b></td><td>'+fs(aSal)+' mL</td><td>'+fs(needSal)+' mL</td><td>'+
+   (aSal>=needSal?'<span class="chip n">yes</span>':'<span class="chip">no, use a larger flask</span>')+'</td></tr>'+
+  '<tr><td>NaOH '+fs(num(S.cNaOH))+' M</td><td><b>'+f(gBase,4)+' g</b></td><td>'+fs(aBase)+' mL</td><td>'+fs(needBase)+' mL</td><td>'+
+   (aBase>=needBase?'<span class="chip n">yes</span>':'<span class="chip">no, use a larger flask</span>')+'</td></tr></tbody>';
+ $('stockNote').innerHTML='Includes a '+fs(num(S.margen))+'% margin over the '+fs(Mo.totalSal)+' mL of salt and the '+fs(Mo.totalBase)+' mL of NaOH that the syntheses add up to. '+
+  'Prepare the NaOH no more than a week in advance: it absorbs CO₂ from the air and forms carbonate. Record the lot, purity and supplier of both reagents.';
+}
+function drawDetail(){
+ const r=sel();
+ if(!r){$('detTitle').textContent='Synthesis details';$('detSub').textContent='Add a synthesis to see its details.';$('steps').innerHTML='';$('washKv').innerHTML='';return}
+ $('detTitle').textContent='Details of '+r.cod;
+ $('detSub').textContent=fs(r.v)+' mL of salt '+fs(num(S.cSal))+' M · '+fs(r.nCu)+' mmol of Cu · reaction '+fs(r.t)+' min · final volume '+fs(r.vFin)+' mL';
+
+ const st=[];
+ st.push(['0 min','Heat the salt alone to the working temperature and hold for 10 min','']);
+ for(let i=1;i<=r.n;i++)st.push([f((i-1)*r.dt,0)+' s','Portion '+i+' of '+r.n+' of NaOH, into the vortex',f(r.vFrac,0)+' µL']);
+ st.push([fs(num(S.tAdd))+' s','Addition complete. Reaction timer running since the first portion','']);
+ st.push([fs(r.t)+' min','End of the reaction. Compare the level with the mark on the beaker','']);
+ $('steps').innerHTML=st.map(s=>'<div class="step" style="border-color:#3a2c22"><b>'+esc(s[0])+'</b><span>'+esc(s[1])+'</span><span class="num" style="color:var(--cu)">'+esc(s[2])+'</span></div>').join('');
+
+ const avisos=[];
+ if(r.vFrac>1000)avisos.push('Each portion is '+f(r.vFrac,0)+' µL: you need a micropipette larger than 1 mL, or more portions.');
+ if(r.vFrac<20&&isFinite(r.vFrac))avisos.push('Each portion is '+f(r.vFrac,0)+' µL: below 20 µL the micropipette loses accuracy.');
+ if(num(S.ratio)<2)avisos.push('With an OH⁻:Cu²⁺ ratio below 2 there is not enough base to precipitate all the copper.');
+ if(!isFinite(r.vNaOH))avisos.push('The base concentration is zero, so there is no volume to add. Enter the actual concentration of the NaOH solution.');
+ else if(r.exceso<=0)avisos.push('No excess base is left at the end: the final pH cannot be estimated and precipitation may be incomplete.');
+ if(r.ext>0&&r.base<=0)avisos.push('You have entered an extract but not its base consumption. Until you titrate it with NaOH, the estimated pH will be higher than the real one.');
+ $('fracNote').innerHTML=avisos.length?'<span class="warn">'+avisos.map(esc).join('</span><br><span class="warn">')+'</span>'
+   :'Direct each portion into the vortex, not at the walls. The reaction timer starts with the first one.';
+
+ const rcf=Mo.rcf;
+ const par=r.tubos%2===0;
+ $('washKv').innerHTML=
+  '<dt>Splitting the suspension</dt><dd><b>'+(isFinite(r.tubos)?r.tubos+' tube'+(r.tubos>1?'s':''):'—')+'</b></dd>'+
+  '<dt>Volume per tube</dt><dd>'+fs(r.vTubo)+' mL</dd>'+
+  '<dt>Centrifugal force</dt><dd><b>'+fs(rcf)+' × g</b></dd>'+
+  '<dt>To record in the notebook</dt><dd>'+fs(num(S.rpm))+' rpm · r = '+fs(num(S.radio))+' cm</dd>';
+ const w=[];
+ w.push('Balance the tubes to within ± 0.05 g before centrifuging.');
+ if(isFinite(r.tubos)&&r.tubos>1&&!par)w.push('There are '+r.tubos+' tubes, an odd number: you need a counterweight to balance the rotor.');
+ w.push('Check that the rotor and the tubes are rated for that speed.');
+ w.push('After the last wash, measure the pH of the supernatant: if it is above 8, do one more wash and record it.');
+ $('washNote').innerHTML=w.map(esc).join(' ');
+}
+function drawPost(){
+ const r=sel();
+ const cuo=r?r.cuo:NaN;
+ const mv=num(S.mVial),ml=num(S.mLleno);
+ const seca=(S.mVial!==''&&S.mLleno!=='')?ml-mv:NaN;
+ const rend=isFinite(seca)&&cuo>0?100*seca/cuo:NaN;
+ $('yieldKv').innerHTML=
+  '<dt>Theoretical CuO for '+(r?esc(r.cod):'—')+'</dt><dd>'+fs(cuo)+' mg</dd>'+
+  '<dt>Dry mass obtained</dt><dd>'+(isFinite(seca)?fs(seca)+' mg':'—')+'</dd>'+
+  '<dt>Yield</dt><dd><b>'+(isFinite(rend)?f(rend,1)+'%':'—')+'</b></dd>';
+ $('yieldNote').innerHTML=!isFinite(rend)?'Weigh the empty vial before you start, and the vial with the dry sample after the desiccator.'
+  :(seca<0?'<span class="warn">The full vial weighs less than the empty one: check both weights.</span>'
+  :rend>105?'<span class="warn">Yield above 100%: this usually means there is water left, unwashed nitrate or unconverted Cu(OH)₂. Check the drying and the FTIR.</span>'
+  :rend<85?'<span class="warn">Below 85%. Before changing the synthesis, check the washing: if any supernatant came out cloudy, fine particles are being lost.</span>'
+  :'Within the expected range for this route.');
+
+ const a=num(S.m0),b=num(S.m1),c=num(S.m2);
+ const ok=S.m0!==''&&S.m1!==''&&S.m2!=='';
+ const perd=ok&&(b-a)>0?100*(b-c)/(b-a):NaN;
+ const hid=isFinite(perd)?perd/18.5*100:NaN;
+ $('muflaKv').innerHTML=
+  '<dt>Calcined sample</dt><dd>'+(ok?fs(b-a)+' mg':'—')+'</dd>'+
+  '<dt>Weight loss</dt><dd><b>'+(isFinite(perd)?f(perd,2)+'%':'—')+'</b></dd>'+
+  '<dt>Approximate residual Cu(OH)₂</dt><dd>'+(isFinite(hid)?f(hid,1)+'%':'—')+'</dd>';
+ $('muflaNote').innerHTML=!isFinite(perd)?'A substitute for TGA. About 20 mg and a 0.1 mg balance are enough to detect a few percent of Cu(OH)₂.'
+  :(perd<0?'<span class="warn">Negative loss: m₂ cannot be greater than m₁. Check the weights.</span>'
+  :perd<2?'Below 2%: practically complete conversion to CuO.'
+  :'<span class="warn">Loss of '+f(perd,1)+'%: unconverted Cu(OH)₂ remains. Extend the reaction or check the temperature.</span>');
+
+ const vs=num(S.vSob),pa=num(S.pctAcid);
+ const vac=vs*pa/100;
+ $('sobKv').innerHTML=
+  '<dt>Supernatant</dt><dd>'+fs(vs)+' mL</dd>'+
+  '<dt>Concentrated HNO₃</dt><dd><b>'+fs(vac*1000)+' µL</b></dd>'+
+  '<dt>Copper added in '+(r?esc(r.cod):'—')+'</dt><dd>'+(r?fs(r.nCu*63.55)+' mg':'—')+'</dd>';
+}
+function drawHero(){
+ const r=sel();
+ $('heroLot').textContent=[S.lote,S.oper,S.fecha].filter(Boolean).join(' · ')||'No batch code';
+ if(!r){$('hCuO').textContent='—';$('hNaOH').textContent='—';$('hPH').textContent='—';$('heroKv').innerHTML='';return}
+ $('hCuO').textContent=fs(r.cuo)+' mg';
+ $('hNaOH').textContent=r.vNaOH>=1?fs(r.vNaOH)+' mL':fs(r.vNaOH*1000)+' µL';
+ $('hPH').textContent=isFinite(r.ph)?f(r.ph,1):'—';
+ const m=1+num(S.margen)/100;
+ $('heroKv').innerHTML=
+  '<dt>Selected synthesis</dt><dd>'+esc(r.cod)+'</dd>'+
+  '<dt>Copper</dt><dd>'+fs(r.nCu)+' mmol</dd>'+
+  '<dt>Final volume</dt><dd>'+fs(r.vFin)+' mL</dd>'+
+  '<dt>Salt to weigh for the flask</dt><dd>'+f(num(S.cSal)*num(S.aforoSal)/1000*num(S.mm),4)+' g</dd>'+
+  '<dt>The whole batch needs</dt><dd>'+fs(Mo.totalSal*m)+' mL of salt</dd>';
+}
+function drawSheet(){
+ const r=sel();
+ const L=[];
+ const pad=(s,n)=>String(s).padEnd(n);
+ L.push('BATCH SHEET · CuONP SYNTHESIS');
+ L.push('='.repeat(52));
+ L.push('Batch     : '+(S.lote||'....................'));
+ L.push('Operator  : '+(S.oper||'....................'));
+ L.push('Date      : '+(S.fecha||'....................'));
+ L.push('');
+ L.push('SHARED CONDITIONS');
+ L.push('  Precursor        : MW = '+fs(num(S.mm))+' g/mol');
+ L.push('  Salt             : '+fs(num(S.cSal))+' M   Lot .................');
+ L.push('  NaOH             : '+fs(num(S.cNaOH))+' M   Prepared on .........');
+ L.push('  OH-:Cu2+         : '+fs(num(S.ratio)));
+ L.push('  Base addition    : '+fs(num(S.tAdd))+' s in portions');
+ L.push('');
+ L.push('STOCK SOLUTIONS');
+ L.push('  Salt  : weigh '+f(num(S.cSal)*num(S.aforoSal)/1000*num(S.mm),4)+' g and make up to '+fs(num(S.aforoSal))+' mL');
+ L.push('  NaOH  : weigh '+f(num(S.cNaOH)*num(S.aforoBase)/1000*M_NAOH,4)+' g and make up to '+fs(num(S.aforoBase))+' mL');
+ L.push('');
+ L.push('SYNTHESES IN THE BATCH');
+ L.push('  '+pad('Code',10)+pad('Salt V',10)+pad('NaOH',12)+pad('Theor. CuO',12)+'Reaction');
+ L.push('  '+'-'.repeat(50));
+ for(const x of Mo.runs)
+  L.push('  '+pad(x.cod,10)+pad(fs(x.v)+' mL',10)+pad((x.vNaOH>=1?fs(x.vNaOH)+' mL':fs(x.vNaOH*1000)+' µL'),12)+pad(fs(x.cuo)+' mg',12)+fs(x.t)+' min');
+ if(r){
+  L.push('');
+  L.push('DETAILS OF '+r.cod);
+  L.push('  Copper           : '+fs(r.nCu)+' mmol');
+  L.push('  Base             : '+fs(r.nOH)+' mmol in '+r.n+' portions of '+f(r.vFrac,0)+' µL every '+f(r.dt,0)+' s');
+  L.push('  Final volume     : '+fs(r.vFin)+' mL');
+  L.push('  Expected pH      : '+(isFinite(r.ph)?f(r.ph,1):'—')+'        Measured pH: ..........');
+  L.push('  Centrifugation   : '+fs(num(S.rpm))+' rpm = '+fs(Mo.rcf)+' x g, '+(isFinite(r.tubos)?r.tubos:'—')+' tubes of '+fs(r.vTubo)+' mL');
+ }
+ L.push('');
+ L.push('DURING THE SYNTHESIS');
+ L.push('  Initial pH / T          : ..........   Time to working T         : ..........');
+ L.push('  T during the reaction   : .......... (min-max)');
+ L.push('  Time of 1st NaOH portion: ..........   Time to black             : ..........');
+ L.push('  Evaporation > 5%?       : ..........   Cooling time              : ..........');
+ L.push('  Final pH / T            : ..........');
+ L.push('  Supernatant 1           : appearance .......... pH ..........');
+ L.push('  Last supernatant pH     : ..........   Number of washes          : ..........');
+ L.push('');
+ L.push('AFTERWARDS');
+ L.push('  Vial empty / full (mg)  : ..........  / ..........');
+ L.push('  Yield (%)               : ..........   (theoretical '+(r?fs(r.cuo):'—')+' mg)');
+ L.push('  Color of the dry powder : ..........');
+ L.push('  Furnace m0/m1/m2 (mg)   : .......... / .......... / ..........');
+ L.push('  Loss (%)                : ..........   Approx. Cu(OH)2 (%)       : ..........');
+ L.push('');
+ L.push('NOTES');
+ L.push('  ..............................................................');
+ L.push('  ..............................................................');
+ $('sheet').textContent=L.join('\n');
+}
+function refresh(){
+ Mo=build();
+ drawRuns();drawStock();drawDetail();drawPost();drawHero();drawSheet();
+ $('shareNote').innerHTML='With a ratio of '+fs(num(S.ratio))+' you add '+(num(S.ratio)>=2?f(num(S.ratio)/2,1)+' times the base strictly needed (2 OH⁻ per Cu²⁺)':'<span class="warn">less base than needed: at least 2 OH⁻ per Cu²⁺ are required</span>')+'. The excess is what sets the final pH.';
+}
+
+/* ---------- estado ---------- */
+const FIELDS=['mm','cSal','cNaOH','ratio','tAdd','aforoSal','aforoBase','margen','rpm','radio','tubo','mVial','mLleno','m0','m1','m2','vSob','pctAcid','lote','oper','fecha'];
+function syncUI(){
+ for(const k of FIELDS)if($(k))$(k).value=S[k];
+ $('precursor').value=S.precursor;
+}
+function readUI(){
+ for(const k of FIELDS)if($(k))S[k]=$(k).value;
+ S.precursor=$('precursor').value;
+}
+function save(){try{localStorage.setItem('cuonps-en',JSON.stringify(S))}catch(e){}}
+function load(){
+ try{const t=localStorage.getItem('cuonps-en');if(t){const o=JSON.parse(t);if(o&&typeof o==='object'){S=Object.assign({},DEF,o);if(!Array.isArray(S.runs)||!S.runs.length)S.runs=JSON.parse(JSON.stringify(DEF.runs))}}}catch(e){}
+ // hasta diciembre de 2026 el nitrato con 2,5 H₂O llevaba la masa molar de la sal anhidra
+ if(S.precursor==='187.56'){S.precursor='232.59';S.mm=232.59}
+}
+function today(){const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')}
+
+/* ---------- eventos ---------- */
+for(const k of FIELDS)if($(k))$(k).addEventListener('input',()=>{readUI();save();refresh()});
+$('precursor').addEventListener('change',e=>{
+ const v=e.target.value;
+ S.precursor=v;
+ if(v!=='otro'){S.mm=Number(v);$('mm').value=S.mm}
+ save();refresh();
+});
+$('btnAdd').addEventListener('click',()=>{
+ const last=S.runs[S.runs.length-1]||{v:100,t:15};
+ S.runs.push({cod:'S'+(S.runs.length+1),v:last.v,t:last.t,ext:0,base:0});
+ S.sel=S.runs.length-1;save();refresh();
+});
+$('btnPreset').addEventListener('click',()=>{
+ S.runs=JSON.parse(JSON.stringify(DEF.runs));S.sel=0;
+ S.cSal=0.02;S.cNaOH=5;S.ratio=5;S.mm=241.60;S.precursor='241.60';S.tAdd=60;
+ S.aforoSal=250;S.aforoBase=50;
+ syncUI();save();refresh();
+});
+$('btnClear').addEventListener('click',()=>{
+ S.runs=[{cod:'S1',v:100,t:15,ext:0,base:0}];S.sel=0;
+ S.mVial='';S.mLleno='';S.m0='';S.m1='';S.m2='';
+ syncUI();save();refresh();
+});
+$('btnCopy').addEventListener('click',async()=>{
+ try{await navigator.clipboard.writeText($('sheet').textContent);$('copyMsg').textContent='Copied to clipboard';}
+ catch(e){$('copyMsg').textContent='The browser blocked copying; select the text by hand.';}
+ setTimeout(()=>{$('copyMsg').textContent=''},2600);
+});
+addEventListener('claude:export',e=>{
+ if(!Mo)return;
+ e.detail.setRows('#tblRuns',Mo.runs.map(r=>({
+  'Code':r.cod,'Salt V (mL)':fs(r.v),'Extract (mL)':fs(r.ext),
+  'Reaction (min)':fs(r.t),'Cu (mmol)':fs(r.nCu),
+  'NaOH':r.vNaOH>=1?fs(r.vNaOH)+' mL':fs(r.vNaOH*1000)+' µL',
+  'Theoretical CuO':fs(r.cuo)+' mg','Expected pH':isFinite(r.ph)?f(r.ph,2):'no excess'
+ })));
+});
+
+function start(d){
+ load();
+ if(d&&d.S&&typeof d.S==='object'){S=Object.assign({},DEF,d.S);if(!Array.isArray(S.runs)||!S.runs.length)S.runs=JSON.parse(JSON.stringify(DEF.runs))}
+ if(!S.fecha)S.fecha=today();
+ syncUI();refresh();
+}
+window.claude?.hot?.snapshot?.(()=>({S}));
+if(window.claude?.hot?.ready)window.claude.hot.ready(start);else start({});
+}
+</script>
+<script>
+// Cómo citar. Cuando la herramienta tenga DOI en Zenodo, se pone en DOI (sin https://doi.org/) y cambia en todas partes.
+(function(){
+ var DOI='10.5281/zenodo.25572530',TITULO='CuONP Synthesis Calculator',WEB='https://f-j-a-m.github.io/calculadora-cuonps/en/',ANIO='2026',clave='AlvarezMartinez2026CuONPs',
+  dir=DOI?'https://doi.org/'+DOI:WEB,t=document.getElementById('citaT'),e=document.createElement('a'),
+  bib=['@misc{'+clave+',','  author = {Álvarez-Martínez, Francisco Javier},','  title = {{'+TITULO+'}},','  year = {'+ANIO+'},','  note = {Web application},'].concat(DOI?['  doi = {'+DOI+'},']:[],['  url = {'+dir+'}','}','']).join('\n'),
+  ris=['TY  - COMP','AU  - Álvarez-Martínez, Francisco Javier','TI  - '+TITULO,'PY  - '+ANIO].concat(DOI?['DO  - '+DOI]:[],['UR  - '+dir,'ER  - ','']).join('\r\n');
+ e.href=dir;e.textContent=dir;e.style.color='inherit';
+ t.textContent='Álvarez-Martínez FJ. '+TITULO+' [web application]. '+ANIO+'. ';t.appendChild(e);
+ document.getElementById('citar').addEventListener('click',function(ev){
+  var b=ev.target.closest('[data-cita]');if(!b)return;
+  if(b.dataset.cita==='txt'){
+   var o=b.textContent,fin=function(t){b.textContent=t;setTimeout(function(){b.textContent=o;},1800);};
+   navigator.clipboard.writeText(document.getElementById('citaT').textContent).then(function(){fin('Copied');},function(){fin('Could not copy');});
+   return;
+  }
+  var a=document.createElement('a');
+  a.href=URL.createObjectURL(new Blob([b.dataset.cita==='bib'?bib:ris],{type:'text/plain;charset=utf-8'}));
+  a.download=clave+'.'+b.dataset.cita;a.click();setTimeout(function(){URL.revokeObjectURL(a.href);},1000);
+ });
+})();
+</script>
+</body>
+</html>

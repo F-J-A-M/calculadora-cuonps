@@ -83,12 +83,32 @@ disoluciones a 98 °C, polvo seco que no debe inhalarse, residuos al bidón de
 metales pesados). No sustituyen a las fichas de seguridad de los proveedores ni
 al procedimiento de residuos de cada laboratorio.
 
+## Versión en inglés
+
+`en/index.html` es la misma herramienta en inglés, servida en
+<https://f-j-a-m.github.io/calculadora-cuonps/en/>. No se escribe a mano: la **genera un
+programa** a partir de la española, para que el código de cálculo sea
+exactamente el mismo en los dos idiomas.
+
+- `traduccion/ingles.txt` es la tabla de traducción: dice de qué archivo sale, a
+  cuál va y, línea a línea, qué texto español (`-`) se cambia por qué texto
+  inglés (`+`). Con `~` se marca lo que debe quedarse en español.
+- `python3 traduccion/generar.py` rehace la página en inglés; `--revisar` solo
+  comprueba que está al día y falla si no lo está.
+
+**Después de tocar `index.html` hay que volver a generar la versión en inglés.**
+Si un texto de la tabla ya no está en la página, el programa se para y dice
+cuál: entonces hay que actualizar la tabla, nunca el archivo generado.
+
 ## Cómo citar
 
-Álvarez-Martínez FJ. Calculadora de síntesis de CuONPs [aplicación web]. 2026. <https://f-j-a-m.github.io/calculadora-cuonps/>
+Álvarez-Martínez FJ. Calculadora de síntesis de CuONPs [aplicación web]. 2026. <https://doi.org/10.5281/zenodo.25572530>
 
 La página ofrece la cita en texto, BibTeX y RIS. Sale de los datos que hay al
-final de `index.html`; si se publica en Zenodo, basta con poner el DOI en `DOI`.
+final de `index.html`, donde está el DOI de Zenodo en `DOI`. Ese DOI vale para
+todas las versiones; cada versión publicada tiene además el suyo. El depósito
+lleva el título en los dos idiomas (CuONP Synthesis Calculator / Calculadora de síntesis de CuONPs), porque la
+página inglesa cita la herramienta con su nombre en inglés.
 
 `tarjeta.png` es la imagen que aparece al compartir el enlace.
 

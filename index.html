@@ -6,6 +6,9 @@
 <title>Calculadora de síntesis de CuONPs</title>
 <meta name="description" content="Planifica síntesis de nanopartículas de óxido de cobre por precipitación: qué pesar, qué medir y qué anotar, con disoluciones madre, pH esperado, rendimiento y hoja de lote. Gratis, sin registro y sin que los datos salgan del navegador.">
 <link rel="canonical" href="https://f-j-a-m.github.io/calculadora-cuonps/">
+<link rel="alternate" hreflang="es" href="https://f-j-a-m.github.io/calculadora-cuonps/">
+<link rel="alternate" hreflang="en" href="https://f-j-a-m.github.io/calculadora-cuonps/en/">
+<link rel="alternate" hreflang="x-default" href="https://f-j-a-m.github.io/calculadora-cuonps/en/">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://f-j-a-m.github.io/calculadora-cuonps/">
 <meta property="og:title" content="Calculadora de síntesis de CuONPs">
@@ -61,6 +64,8 @@ html{scroll-padding-top:16px}
 #hero{background:var(--deep);color:var(--cream)}
 #hero h1{font-size:clamp(32px,5vw,50px);line-height:1.05;margin:0 0 10px}
 #hero p{margin:0;max-width:60ch;color:#c9b4a2;font-size:17px}
+#hero .lang{font-size:14px;margin:0 0 14px}
+.lang a{color:inherit}
 .heroGrid{display:grid;gap:clamp(20px,3vw,40px);grid-template-columns:minmax(0,1fr)}
 @media(min-width:900px){.heroGrid{grid-template-columns:minmax(0,.95fr) minmax(0,1.1fr);align-items:end}}
 .rx{display:flex;gap:0;margin:26px 0 0;border-radius:8px;overflow:hidden;border:1px solid #3a2c22}
@@ -117,6 +122,7 @@ pre.sheet{background:var(--card);border:1px solid var(--line);border-radius:10px
 <section class="band" id="hero">
  <div class="wrap heroGrid">
   <div>
+   <p class="lang"><a href="en/" hreflang="en" lang="en">English</a></p>
    <h1>Calculadora de síntesis de CuONPs</h1>
    <p>Introduce la escala y te da lo que hay que pesar, el volumen de base, el reparto en fracciones, el CuO teórico y el pH esperado. Al final, una hoja de lote para el cuaderno.</p>
    <div class="rx">
@@ -147,7 +153,7 @@ pre.sheet{background:var(--card);border:1px solid var(--line);border-radius:10px
     <div><label for="precursor">Precursor</label>
      <select id="precursor">
       <option value="241.60">Cu(NO₃)₂·3H₂O — 241,60 g/mol</option>
-      <option value="187.56">Cu(NO₃)₂·2,5H₂O — 187,56 g/mol</option>
+      <option value="232.59">Cu(NO₃)₂·2,5H₂O — 232,59 g/mol</option>
       <option value="249.68">CuSO₄·5H₂O — 249,68 g/mol</option>
       <option value="170.48">CuCl₂·2H₂O — 170,48 g/mol</option>
       <option value="199.65">Cu(CH₃COO)₂·H₂O — 199,65 g/mol</option>
@@ -350,7 +356,7 @@ function drawRuns(){
   '<td><input data-k="cod" data-i="'+i+'" aria-label="Código de la síntesis, fila '+(i+1)+'" type="text" value="'+esc(r.cod)+'" style="min-height:38px;padding:6px 8px"></td>'+
   '<td><input data-k="v" data-i="'+i+'" aria-label="Volumen de la disolución de sal, en mL, fila '+(i+1)+'" type="number" step="any" min="0" value="'+esc(r.v)+'" style="min-height:38px;padding:6px 8px"></td>'+
   '<td><input data-k="ext" data-i="'+i+'" aria-label="Volumen de extracto, en mL, fila '+(i+1)+'" type="number" step="any" min="0" value="'+esc(r.ext)+'" style="min-height:38px;padding:6px 8px"></td>'+
-  '<td><input data-k="base" data-i="'+i+'" aria-label="Base que aporta el extracto, en mmol por mL, fila '+(i+1)+'" type="number" step="any" min="0" value="'+esc(r.base)+'" style="min-height:38px;padding:6px 8px"></td>'+
+  '<td><input data-k="base" data-i="'+i+'" aria-label="Base que consume el extracto, en mmol por mL, fila '+(i+1)+'" type="number" step="any" min="0" value="'+esc(r.base)+'" style="min-height:38px;padding:6px 8px"></td>'+
   '<td><input data-k="t" data-i="'+i+'" aria-label="Tiempo de reacción, en minutos, fila '+(i+1)+'" type="number" step="any" min="0" value="'+esc(r.t)+'" style="min-height:38px;padding:6px 8px"></td>'+
   '<td class="num">'+fs(r.nCu)+'</td>'+
   '<td class="num"><b>'+(r.vNaOH>=1?fs(r.vNaOH)+' mL':fs(r.vNaOH*1000)+' µL')+'</b></td>'+
@@ -413,7 +419,7 @@ function drawDetail(){
  if(num(S.ratio)<2)avisos.push('Con una relación OH⁻:Cu²⁺ menor que 2 no hay base suficiente para precipitar todo el cobre.');
  if(!isFinite(r.vNaOH))avisos.push('La concentración de la base es cero: no hay volumen que añadir. Pon la concentración real de la disolución de NaOH.');
  else if(r.exceso<=0)avisos.push('No queda base en exceso al acabar: el pH final no se puede estimar y la precipitación puede ser incompleta.');
- if(r.ext>0&&r.base<=0)avisos.push('Has puesto extracto pero no su consumo de base. Hasta que no hagas la valoración con NaOH, el pH estimado se queda corto.');
+ if(r.ext>0&&r.base<=0)avisos.push('Has puesto extracto pero no su consumo de base. Hasta que no hagas la valoración con NaOH, el pH estimado saldrá más alto que el real.');
  $('fracNote').innerHTML=avisos.length?'<span class="warn">'+avisos.map(esc).join('</span><br><span class="warn">')+'</span>'
    :'Cada fracción va dirigida al vórtice, no a las paredes. El cronómetro de reacción arranca con la primera.';
 
@@ -558,6 +564,8 @@ function readUI(){
 function save(){try{localStorage.setItem('cuonps',JSON.stringify(S))}catch(e){}}
 function load(){
  try{const t=localStorage.getItem('cuonps');if(t){const o=JSON.parse(t);if(o&&typeof o==='object'){S=Object.assign({},DEF,o);if(!Array.isArray(S.runs)||!S.runs.length)S.runs=JSON.parse(JSON.stringify(DEF.runs))}}}catch(e){}
+ // hasta diciembre de 2026 el nitrato con 2,5 H₂O llevaba la masa molar de la sal anhidra
+ if(S.precursor==='187.56'){S.precursor='232.59';S.mm=232.59}
 }
 function today(){const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')}
 
@@ -613,7 +621,7 @@ if(window.claude?.hot?.ready)window.claude.hot.ready(start);else start({});
 <script>
 // Cómo citar. Cuando la herramienta tenga DOI en Zenodo, se pone en DOI (sin https://doi.org/) y cambia en todas partes.
 (function(){
- var DOI='',TITULO='Calculadora de síntesis de CuONPs',WEB='https://f-j-a-m.github.io/calculadora-cuonps/',ANIO='2026',clave='AlvarezMartinez2026CuONPs',
+ var DOI='10.5281/zenodo.25572530',TITULO='Calculadora de síntesis de CuONPs',WEB='https://f-j-a-m.github.io/calculadora-cuonps/',ANIO='2026',clave='AlvarezMartinez2026CuONPs',
   dir=DOI?'https://doi.org/'+DOI:WEB,t=document.getElementById('citaT'),e=document.createElement('a'),
   bib=['@misc{'+clave+',','  author = {Álvarez-Martínez, Francisco Javier},','  title = {{'+TITULO+'}},','  year = {'+ANIO+'},','  note = {Aplicación web},'].concat(DOI?['  doi = {'+DOI+'},']:[],['  url = {'+dir+'}','}','']).join('\n'),
   ris=['TY  - COMP','AU  - Álvarez-Martínez, Francisco Javier','TI  - '+TITULO,'PY  - '+ANIO].concat(DOI?['DO  - '+DOI]:[],['UR  - '+dir,'ER  - ','']).join('\r\n');

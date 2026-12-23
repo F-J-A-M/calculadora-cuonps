@@ -1,0 +1,25 @@
+cff-version: 1.2.0
+message: Si usas esta herramienta, cítala así.
+title: CuONP Synthesis Calculator / Calculadora de síntesis de CuONPs
+abstract: >-
+  Herramienta web de un solo archivo para el laboratorio, en español y en
+  inglés. Funciona en el navegador, sin instalación ni registro, y los datos no
+  salen del ordenador.
+type: software
+authors:
+  - family-names: Álvarez-Martínez
+    given-names: Francisco Javier
+    orcid: https://orcid.org/0000-0002-5275-1282
+    affiliation: >-
+      Instituto de Investigación, Desarrollo e Innovación en Biotecnología
+      Sanitaria de Elche (IDiBE), Universidad Miguel Hernández (UMH)
+identifiers:
+  - type: doi
+    value: 10.5281/zenodo.25572530
+    description: DOI de todas las versiones en Zenodo
+doi: 10.5281/zenodo.25572530
+repository-code: https://github.com/F-J-A-M/calculadora-cuonps
+url: https://f-j-a-m.github.io/calculadora-cuonps/
+license: MIT
+version: 1.0.0
+date-released: '2026-12-23'

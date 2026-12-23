@@ -1,0 +1,483 @@
+origen: index.html
+destino: en/index.html
+
+# Cabecera, enlaces y formato de los números
+- <html lang="es">
++ <html lang="en">
+- <title>Calculadora de síntesis de CuONPs</title>
++ <title>CuONP Synthesis Calculator</title>
+- <link rel="canonical" href="https://f-j-a-m.github.io/calculadora-cuonps/">
++ <link rel="canonical" href="https://f-j-a-m.github.io/calculadora-cuonps/en/">
+- <meta property="og:url" content="https://f-j-a-m.github.io/calculadora-cuonps/">
++ <meta property="og:url" content="https://f-j-a-m.github.io/calculadora-cuonps/en/">
+-  "url": "https://f-j-a-m.github.io/calculadora-cuonps/",
++  "url": "https://f-j-a-m.github.io/calculadora-cuonps/en/",
+- <a href="en/" hreflang="en" lang="en">English</a>
++ <a href="../" hreflang="es" lang="es">Español</a>
+- WEB='https://f-j-a-m.github.io/calculadora-cuonps/'
++ WEB='https://f-j-a-m.github.io/calculadora-cuonps/en/'
+- setItem('cuonps',
++ setItem('cuonps-en',
+- getItem('cuonps')
++ getItem('cuonps-en')
+~ hreflang="es" lang="es">Español
+~ Álvarez-Martínez
+- title="Quitar"
++ title="Remove"
+- (isFinite(rend)?f(rend,1)+' %'
++ (isFinite(rend)?f(rend,1)+'%'
+- (isFinite(perd)?f(perd,2)+' %'
++ (isFinite(perd)?f(perd,2)+'%'
+- (isFinite(hid)?f(hid,1)+' %'
++ (isFinite(hid)?f(hid,1)+'%'
+- 'Código':
++ 'Code':
+- 'V sal (mL)':
++ 'Salt V (mL)':
+- 'Extracto (mL)':
++ 'Extract (mL)':
+- 'Reacción (min)':
++ 'Reaction (min)':
+- 'CuO teórico':
++ 'Theoretical CuO':
+- 'pH esperado':
++ 'Expected pH':
+- ' de '+r.n+' de NaOH, al vórtice'
++ ' of '+r.n+' of NaOH, into the vortex'
+- +' tubo'+(
++ +' tube'+(
+
+# Hoja de lote: las columnas van alineadas con espacios
+- 'Lote      : '
++ 'Batch     : '
+- 'Operador  : '
++ 'Operator  : '
+- 'Fecha     : '
++ 'Date      : '
+- '  Precursor        : M = '
++ '  Precursor        : MW = '
+- '  Sal              : '
++ '  Salt             : '
+- ' M   Lote ................'
++ ' M   Lot .................'
+- ' M   Preparado el ........'
++ ' M   Prepared on .........'
+- '  Adición de base  : '
++ '  Base addition    : '
+- ' s en fracciones'
++ ' s in portions'
+- '  Sal   : pesar '
++ '  Salt  : weigh '
+- '  NaOH  : pesar '
++ '  NaOH  : weigh '
+- ' g y enrasar a '
++ ' g and make up to '
+- pad('Código',10)+pad('V sal',10)+pad('NaOH',12)+pad('CuO teór.',12)+'Reacción'
++ pad('Code',10)+pad('Salt V',10)+pad('NaOH',12)+pad('Theor. CuO',12)+'Reaction'
+- '  Cobre            : '
++ '  Copper           : '
+- ' fracciones de '
++ ' portions of '
+- ' µL cada '
++ ' µL every '
+- '  Volumen final    : '
++ '  Final volume     : '
+- '  pH esperado      : '
++ '  Expected pH      : '
+- '        pH medido: ..........'
++ '        Measured pH: ..........'
+- '  Centrifugación   : '
++ '  Centrifugation   : '
+- ' tubos de '
++ ' tubes of '
+- '  pH inicial / T          : ..........   Tiempo hasta T de trabajo : ..........'
++ '  Initial pH / T          : ..........   Time to working T         : ..........'
+- '  T durante la reacción   : .......... (mín-máx)'
++ '  T during the reaction   : .......... (min-max)'
+- '  Hora 1ª fracción NaOH   : ..........   Tiempo hasta negro        : ..........'
++ '  Time of 1st NaOH portion: ..........   Time to black             : ..........'
+- '  ¿Evaporación > 5 %?     : ..........   Tiempo de enfriamiento    : ..........'
++ '  Evaporation > 5%?       : ..........   Cooling time              : ..........'
+- '  pH final / T            : ..........'
++ '  Final pH / T            : ..........'
+- '  Sobrenadante 1          : aspecto .......... pH ..........'
++ '  Supernatant 1           : appearance .......... pH ..........'
+- '  pH último sobrenadante  : ..........   Nº de lavados             : ..........'
++ '  Last supernatant pH     : ..........   Number of washes          : ..........'
+- '  Vial vacío / lleno (mg) : ..........  / ..........'
++ '  Vial empty / full (mg)  : ..........  / ..........'
+- '  Rendimiento (%)         : ..........   (teórico '
++ '  Yield (%)               : ..........   (theoretical '
+- '  Color del polvo seco    : ..........'
++ '  Color of the dry powder : ..........'
+- '  Mufla m0/m1/m2 (mg)     : .......... / .......... / ..........'
++ '  Furnace m0/m1/m2 (mg)   : .......... / .......... / ..........'
+- '  Pérdida (%)             : ..........   Cu(OH)2 aprox. (%)        : ..........'
++ '  Loss (%)                : ..........   Approx. Cu(OH)2 (%)       : ..........'
+
+# Textos
+
+- content="Planifica síntesis de nanopartículas de óxido de cobre por precipitación: qué pesar, qué medir y qué anotar, con disoluciones madre, pH esperado, rendimiento y hoja de lote. Gratis, sin registro y sin que los datos salgan del navegador."
++ content="Plan copper oxide nanoparticle syntheses by precipitation: what to weigh, what to measure and what to record, with stock solutions, expected pH, yield and a batch sheet. Free, no sign-up, and your data never leave the browser."
+- content="Calculadora de síntesis de CuONPs"
++ content="CuONP Synthesis Calculator"
+- content="es_ES"
++ content="en_US"
+- >Calculadora de síntesis de CuONPs<
++ >CuONP Synthesis Calculator<
+- content="Calculadora para planificar síntesis de nanopartículas de óxido de cobre por precipitación con hidróxido sódico. Se indican el precursor, la concentración y el volumen, y devuelve las masas a pesar, el volumen de base, el reparto en fracciones, el óxido teórico, el pH final esperado, el reparto en tubos de centrífuga y la fuerza centrífuga en g. Incluye cálculo de rendimiento, pérdida de masa en mufla y una hoja de lote para el cuaderno. También llamada calculadora de nanopartículas, hoja de cálculo de síntesis o planificador de lote."
++ content="Calculator for planning copper oxide nanoparticle syntheses by precipitation with sodium hydroxide. Enter the precursor, the concentration and the volume, and it returns the masses to weigh, the volume of base, how to split it into portions, the theoretical oxide, the expected final pH, the distribution in centrifuge tubes and the centrifugal force in g. It includes yield, furnace weight loss and a batch sheet for the lab notebook. Also known as nanoparticle calculator, synthesis worksheet or batch planner."
+- >Introduce la escala y te da lo que hay que pesar, el volumen de base, el reparto en fracciones, el CuO teórico y el pH esperado. Al final, una hoja de lote para el cuaderno.<
++ >Enter the scale and it gives you what to weigh, the volume of base, how to split it into portions, the theoretical CuO and the expected pH. At the end, a batch sheet for the lab notebook.<
+- >Azul<
++ >Blue<
+- >sal de Cu(II)<
++ >Cu(II) salt<
+- >Marrón<
++ >Brown<
+- >intermedio<
++ >intermediate<
+- >Negro<
++ >Black<
+- >CuO formado<
++ >CuO formed<
+- >CuO teórico<
++ >Theoretical CuO<
+- >NaOH a añadir<
++ >NaOH to add<
+- >pH final esperado<
++ >Expected final pH<
+- >1 · Condiciones compartidas<
++ >1 · Shared conditions<
+- >Cu(NO₃)₂·3H₂O — 241,60 g/mol<
++ >Cu(NO₃)₂·3H₂O — 241.60 g/mol<
+- >Cu(NO₃)₂·2,5H₂O — 232,59 g/mol<
++ >Cu(NO₃)₂·2.5H₂O — 232.59 g/mol<
+- >CuSO₄·5H₂O — 249,68 g/mol<
++ >CuSO₄·5H₂O — 249.68 g/mol<
+- >CuCl₂·2H₂O — 170,48 g/mol<
++ >CuCl₂·2H₂O — 170.48 g/mol<
+- >Cu(CH₃COO)₂·H₂O — 199,65 g/mol<
++ >Cu(CH₃COO)₂·H₂O — 199.65 g/mol<
+- >Otro (masa molar a mano)<
++ >Other (enter the molar mass)<
+- >Masa molar del precursor (g/mol)<
++ >Molar mass of the precursor (g/mol)<
+- >Concentración de la sal (M)<
++ >Salt concentration (M)<
+- >Concentración del NaOH (M)<
++ >NaOH concentration (M)<
+- >Relación OH⁻ : Cu²⁺<
++ >OH⁻ : Cu²⁺ ratio<
+- >Tiempo total de adición (s)<
++ >Total addition time (s)<
+- >2 · Síntesis de la tanda<
++ >2 · Syntheses in the batch<
+- >Una fila por síntesis. Pincha en una fila para ver su detalle abajo.<
++ >One row per synthesis. Click a row to see its details below.<
+- >Añadir síntesis<
++ >Add synthesis<
+- >Cargar el piloto P1/P2/P3<
++ >Load the P1/P2/P3 pilot<
+- >Vaciar<
++ >Clear<
+- >3 · Disoluciones madre<
++ >3 · Stock solutions<
+- >Aforado para la sal (mL)<
++ >Volumetric flask for the salt (mL)<
+- >Aforado para el NaOH (mL)<
++ >Volumetric flask for the NaOH (mL)<
+- >Margen de sobra (%)<
++ >Spare margin (%)<
+- >Detalle de la síntesis<
++ >Synthesis details<
+- >Adición del NaOH por fracciones<
++ >Adding the NaOH in portions<
+- >Lavado y centrifugación<
++ >Washing and centrifugation<
+- >Velocidad (rpm)<
++ >Speed (rpm)<
+- >Radio del rotor (cm)<
++ >Rotor radius (cm)<
+- >Llenado máximo por tubo (mL)<
++ >Maximum fill per tube (mL)<
+- >4 · Después de la síntesis<
++ >4 · After the synthesis<
+- >Rendimiento<
++ >Yield<
+- >Vial vacío (mg)<
++ >Empty vial (mg)<
+- >Vial con muestra seca (mg)<
++ >Vial with dry sample (mg)<
+- >Pérdida de masa en mufla<
++ >Furnace weight loss<
+- >Crisol vacío m₀ (mg)<
++ >Empty crucible m₀ (mg)<
+- >Tras 105 °C m₁ (mg)<
++ >After 105 °C m₁ (mg)<
+- >Tras 400 °C m₂ (mg)<
++ >After 400 °C m₂ (mg)<
+- >Sobrenadante para UV-vis<
++ >Supernatant for UV-vis<
+- >Volumen a guardar (mL)<
++ >Volume to keep (mL)<
+- >HNO₃ final (% v/v)<
++ >Final HNO₃ (% v/v)<
+- >Guardar a 4 °C. El cobre que no ha precipitado se mide después frente a una recta de la propia sal.<
++ >Store at 4 °C. Copper that has not precipitated is measured later against a calibration curve of the salt itself.<
+- >5 · Hoja de lote<
++ >5 · Batch sheet<
+- >Código de lote<
++ >Batch code<
+- >Operador<
++ >Operator<
+- >Fecha<
++ >Date<
+- >Copiar hoja de lote<
++ >Copy batch sheet<
+- >Pégala en el cuaderno o en el documento del protocolo. Las casillas con puntos se rellenan a mano durante la síntesis.<
++ >Paste it into the lab notebook or the protocol document. The dotted fields are filled in by hand during the synthesis.<
+- >Cómo se calcula<
++ >How it is calculated<
+- ><b>Cobre:</b> n(Cu) = C(sal) × V(sal). <b>Base:</b> n(OH⁻) = relación × n(Cu), y V(NaOH) = n(OH⁻) / C(NaOH).<
++ ><b>Copper:</b> n(Cu) = C(salt) × V(salt). <b>Base:</b> n(OH⁻) = ratio × n(Cu), and V(NaOH) = n(OH⁻) / C(NaOH).<
+- ><b>CuO teórico:</b> n(Cu) × 79,55 g/mol, suponiendo que todo el cobre precipita y se convierte en óxido.<
++ ><b>Theoretical CuO:</b> n(Cu) × 79.55 g/mol, assuming all the copper precipitates and is converted to oxide.<
+- ><b>pH final esperado:</b> la precipitación consume 2 OH⁻ por cada Cu²⁺. El resto queda libre: [OH⁻] = (n(OH⁻) − 2·n(Cu) − base consumida por el extracto) / V final, y pH = 14 + log₁₀[OH⁻] a 25 °C. Es una estimación de partida, no un sustituto de medir el pH.<
++ ><b>Expected final pH:</b> precipitation consumes 2 OH⁻ per Cu²⁺. The rest stays free: [OH⁻] = (n(OH⁻) − 2·n(Cu) − base consumed by the extract) / final V, and pH = 14 + log₁₀[OH⁻] at 25 °C. It is a starting estimate, not a substitute for measuring the pH.<
+- ><b>Fuerza centrífuga:</b> RCF = 1,118 × 10⁻⁵ × r(cm) × rpm². Las revistas piden g, no rpm.<
++ ><b>Centrifugal force:</b> RCF = 1.118 × 10⁻⁵ × r(cm) × rpm². Journals ask for g, not rpm.<
+- ><b>Rendimiento:</b> masa seca / CuO teórico × 100.<
++ ><b>Yield:</b> dry mass / theoretical CuO × 100.<
+- ><b>Mufla:</b> pérdida (%) = (m₁ − m₂) / (m₁ − m₀) × 100. El paso de Cu(OH)₂ a CuO pierde un 18,5 % de masa, así que el Cu(OH)₂ residual aproximado es pérdida / 18,5 × 100.<
++ ><b>Furnace:</b> loss (%) = (m₁ − m₂) / (m₁ − m₀) × 100. Going from Cu(OH)₂ to CuO loses 18.5% of the mass, so the approximate residual Cu(OH)₂ is loss / 18.5 × 100.<
+- >Seguridad<
++ >Safety<
+- >El NaOH concentrado es corrosivo y desprende calor al disolverse: siempre sobre agua y en baño de hielo, con gafas, guantes de nitrilo y bata.<
++ >Concentrated NaOH is corrosive and releases heat as it dissolves: always add it to water, in an ice bath, wearing goggles, nitrile gloves and a lab coat.<
+- >El nitrato de cobre es comburente y muy tóxico para los organismos acuáticos. Lejos de materia orgánica y de fuentes de calor.<
++ >Copper nitrate is an oxidizer and very toxic to aquatic life. Keep it away from organic matter and heat sources.<
+- >Las disoluciones a 98 °C se mueven con pinzas, y no se destapan con la cara encima.<
++ >Handle solutions at 98 °C with tongs, and never open them with your face above them.<
+- >El polvo seco se muele y se pesa en campana o con mascarilla FFP2.<
++ >Grind and weigh the dry powder in a fume hood or wearing an FFP2 mask.<
+- >Todos los sobrenadantes y aguas de lavado van al bidón de metales pesados. Nada al desagüe. Consulta las fichas de seguridad de tus proveedores y el procedimiento de residuos de tu laboratorio.<
++ >All supernatants and washings go into the heavy-metal waste container. Nothing down the drain. Check your suppliers’ safety data sheets and your laboratory’s waste procedure.<
+- >Cómo citar<
++ >How to cite<
+- >Si te resulta útil en una publicación, cítala así:<
++ >If you find it useful in a publication, please cite it as:<
+- >Álvarez-Martínez FJ. Calculadora de síntesis de CuONPs [aplicación web]. 2026. <a href="https://f-j-a-m.github.io/calculadora-cuonps/">https://f-j-a-m.github.io/calculadora-cuonps/</a><
++ >Álvarez-Martínez FJ. CuONP Synthesis Calculator [web application]. 2026. <a href="https://f-j-a-m.github.io/calculadora-cuonps/en/">https://f-j-a-m.github.io/calculadora-cuonps/en/</a><
+- >Copiar la cita<
++ >Copy citation<
+- ><a href="https://f-j-a-m.github.io/" style="color:inherit">Francisco Javier Álvarez-Martínez</a> · Código abierto con <a style="color:inherit" href="LICENSE">licencia MIT</a>: esta página es un único archivo que puedes guardar, revisar y modificar.<
++ ><a href="https://f-j-a-m.github.io/en/" style="color:inherit">Francisco Javier Álvarez-Martínez</a> · Open source under the <a style="color:inherit" href="../LICENSE">MIT license</a>: this page is a single file you can save, inspect and modify.<
+- "name": "Calculadora de síntesis de CuONPs"
++ "name": "CuONP Synthesis Calculator"
+- "description": "Planifica síntesis de nanopartículas de óxido de cobre por precipitación: qué pesar, qué medir y qué anotar, con disoluciones madre, pH esperado, rendimiento y hoja de lote. Gratis, sin registro y sin que los datos salgan del navegador."
++ "description": "Plan copper oxide nanoparticle syntheses by precipitation: what to weigh, what to measure and what to record, with stock solutions, expected pH, yield and a batch sheet. Free, no sign-up, and your data never leave the browser."
+- "inLanguage": "es"
++ "inLanguage": "en"
+- 'es-ES'
++ 'en-US'
+- >Código<
++ >Code<
+- >V sal (mL)<
++ >Salt V (mL)<
+- >Extracto (mL)<
++ >Extract (mL)<
+- >Base del extracto (mmol/mL)<
++ >Base consumed by extract (mmol/mL)<
+- >Reacción (min)<
++ >Reaction (min)<
+- >pH esperado<
++ >Expected pH<
+- '" aria-label="Código de la síntesis, fila '
++ '" aria-label="Synthesis code, row '
+- '" aria-label="Volumen de la disolución de sal, en mL, fila '
++ '" aria-label="Volume of salt solution, in mL, row '
+- '" aria-label="Volumen de extracto, en mL, fila '
++ '" aria-label="Extract volume, in mL, row '
+- '" aria-label="Base que consume el extracto, en mmol por mL, fila '
++ '" aria-label="Base consumed by the extract, in mmol per mL, row '
+- '" aria-label="Tiempo de reacción, en minutos, fila '
++ '" aria-label="Reaction time, in minutes, row '
+- >sin exceso<
++ >no excess<
+- >Añade una síntesis.<
++ >Add a synthesis.<
+- >Disolución<
++ >Solution<
+- >Qué pesar<
++ >What to weigh<
+- >Enrasar a<
++ >Make up to<
+- >Necesario para la tanda<
++ >Needed for the batch<
+- >¿Llega?<
++ >Enough?<
+- >Sal de cobre '
++ >Copper salt '
+- >sí<
++ >yes<
+- >no, sube el aforado<
++ >no, use a larger flask<
+- 'Incluye un '
++ 'Includes a '
+- ' % de margen sobre los '
++ '% margin over the '
+- ' mL de sal y los '
++ ' mL of salt and the '
+- ' mL de NaOH que suman las síntesis. '
++ ' mL of NaOH that the syntheses add up to. '
+- 'Prepara el NaOH como mucho una semana antes: absorbe CO₂ del aire y se carbonata. Anota lote, pureza y proveedor de los dos reactivos.'
++ 'Prepare the NaOH no more than a week in advance: it absorbs CO₂ from the air and forms carbonate. Record the lot, purity and supplier of both reagents.'
+- 'Detalle de la síntesis'
++ 'Synthesis details'
+- 'Añade una síntesis para ver su detalle.'
++ 'Add a synthesis to see its details.'
+- 'Detalle de '
++ 'Details of '
+- ' mL de sal '
++ ' mL of salt '
+- ' mmol de Cu · reacción '
++ ' mmol of Cu · reaction '
+- ' min · volumen final '
++ ' min · final volume '
+- 'Calentar la sal sola hasta la temperatura de trabajo y mantener 10 min'
++ 'Heat the salt alone to the working temperature and hold for 10 min'
+- 'Fracción '
++ 'Portion '
+- 'Adición completa. Cronómetro de reacción en marcha desde la primera fracción'
++ 'Addition complete. Reaction timer running since the first portion'
+- 'Fin de la reacción. Comparar el nivel con la marca del vaso'
++ 'End of the reaction. Compare the level with the mark on the beaker'
+- 'Cada fracción son '
++ 'Each portion is '
+- ' µL: hace falta una micropipeta de más de 1 mL o subir el número de fracciones.'
++ ' µL: you need a micropipette larger than 1 mL, or more portions.'
+- ' µL: por debajo de 20 µL la micropipeta pierde exactitud.'
++ ' µL: below 20 µL the micropipette loses accuracy.'
+- 'Con una relación OH⁻:Cu²⁺ menor que 2 no hay base suficiente para precipitar todo el cobre.'
++ 'With an OH⁻:Cu²⁺ ratio below 2 there is not enough base to precipitate all the copper.'
+- 'La concentración de la base es cero: no hay volumen que añadir. Pon la concentración real de la disolución de NaOH.'
++ 'The base concentration is zero, so there is no volume to add. Enter the actual concentration of the NaOH solution.'
+- 'No queda base en exceso al acabar: el pH final no se puede estimar y la precipitación puede ser incompleta.'
++ 'No excess base is left at the end: the final pH cannot be estimated and precipitation may be incomplete.'
+- 'Has puesto extracto pero no su consumo de base. Hasta que no hagas la valoración con NaOH, el pH estimado saldrá más alto que el real.'
++ 'You have entered an extract but not its base consumption. Until you titrate it with NaOH, the estimated pH will be higher than the real one.'
+- 'Cada fracción va dirigida al vórtice, no a las paredes. El cronómetro de reacción arranca con la primera.'
++ 'Direct each portion into the vortex, not at the walls. The reaction timer starts with the first one.'
+- >Reparto de la suspensión<
++ >Splitting the suspension<
+- >Volumen por tubo<
++ >Volume per tube<
+- >Fuerza centrífuga<
++ >Centrifugal force<
+- >A anotar en el cuaderno<
++ >To record in the notebook<
+- 'Equilibra los tubos a ± 0,05 g antes de centrifugar.'
++ 'Balance the tubes to within ± 0.05 g before centrifuging.'
+- 'Son '
++ 'There are '
+- ' tubos, impar: hace falta un contrapeso para equilibrar el rotor.'
++ ' tubes, an odd number: you need a counterweight to balance the rotor.'
+- 'Comprueba que el rotor y los tubos admiten esa velocidad.'
++ 'Check that the rotor and the tubes are rated for that speed.'
+- 'Tras el último lavado, mide el pH del sobrenadante: si pasa de 8, haz un lavado más y anótalo.'
++ 'After the last wash, measure the pH of the supernatant: if it is above 8, do one more wash and record it.'
+- >CuO teórico de '
++ >Theoretical CuO for '
+- >Masa seca obtenida<
++ >Dry mass obtained<
+- 'Pesa el vial vacío antes de empezar y el vial con la muestra seca tras el desecador.'
++ 'Weigh the empty vial before you start, and the vial with the dry sample after the desiccator.'
+- >La masa del vial lleno es menor que la del vacío: revisa los dos pesos.<
++ >The full vial weighs less than the empty one: check both weights.<
+- >Rendimiento por encima del 100 %: suele indicar que queda agua, nitrato sin lavar o Cu(OH)₂ sin convertir. Comprueba el secado y el FTIR.<
++ >Yield above 100%: this usually means there is water left, unwashed nitrate or unconverted Cu(OH)₂. Check the drying and the FTIR.<
+- >Por debajo del 85 %. Antes de tocar la síntesis, revisa el lavado: si algún sobrenadante salió turbio, se están perdiendo partículas finas.<
++ >Below 85%. Before changing the synthesis, check the washing: if any supernatant came out cloudy, fine particles are being lost.<
+- 'Dentro de lo esperado para esta ruta.'
++ 'Within the expected range for this route.'
+- >Muestra calcinada<
++ >Calcined sample<
+- >Pérdida de masa<
++ >Weight loss<
+- >Cu(OH)₂ residual aproximado<
++ >Approximate residual Cu(OH)₂<
+- 'Sustituye a la TGA. Con unos 20 mg y una balanza de 0,1 mg basta para detectar unos pocos por ciento de Cu(OH)₂.'
++ 'A substitute for TGA. About 20 mg and a 0.1 mg balance are enough to detect a few percent of Cu(OH)₂.'
+- >Pérdida negativa: m₂ no puede ser mayor que m₁. Revisa los pesos.<
++ >Negative loss: m₂ cannot be greater than m₁. Check the weights.<
+- 'Por debajo del 2 %: conversión a CuO prácticamente completa.'
++ 'Below 2%: practically complete conversion to CuO.'
+- >Pérdida del '
++ >Loss of '
+- ' %: queda Cu(OH)₂ sin convertir. Alarga la reacción o revisa la temperatura.<
++ '%: unconverted Cu(OH)₂ remains. Extend the reaction or check the temperature.<
+- >Sobrenadante<
++ >Supernatant<
+- >HNO₃ concentrado<
++ >Concentrated HNO₃<
+- >Cobre añadido en '
++ >Copper added in '
+- 'Sin código de lote'
++ 'No batch code'
+- >Síntesis seleccionada<
++ >Selected synthesis<
+- >Cobre<
++ >Copper<
+- >Volumen final<
++ >Final volume<
+- >Sal a pesar para el aforado<
++ >Salt to weigh for the flask<
+- >Toda la tanda necesita<
++ >The whole batch needs<
+- ' mL de sal<
++ ' mL of salt<
+- 'HOJA DE LOTE · SÍNTESIS DE CuONPs'
++ 'BATCH SHEET · CuONP SYNTHESIS'
+- 'CONDICIONES COMPARTIDAS'
++ 'SHARED CONDITIONS'
+- 'DISOLUCIONES MADRE'
++ 'STOCK SOLUTIONS'
+- 'SÍNTESIS DE LA TANDA'
++ 'SYNTHESES IN THE BATCH'
+- 'DETALLE DE '
++ 'DETAILS OF '
+- ' mmol en '
++ ' mmol in '
+- 'DURANTE LA SÍNTESIS'
++ 'DURING THE SYNTHESIS'
+- 'DESPUÉS'
++ 'AFTERWARDS'
+- 'OBSERVACIONES'
++ 'NOTES'
+- 'Con una relación de '
++ 'With a ratio of '
+- ' se añade '
++ ' you add '
+- ' veces la base estrictamente necesaria (2 OH⁻ por Cu²⁺)'
++ ' times the base strictly needed (2 OH⁻ per Cu²⁺)'
+- >menos base de la necesaria: hacen falta al menos 2 OH⁻ por cada Cu²⁺<
++ >less base than needed: at least 2 OH⁻ per Cu²⁺ are required<
+- 'Copiada al portapapeles'
++ 'Copied to clipboard'
+- 'El navegador bloqueó el copiado; selecciona el texto a mano.'
++ 'The browser blocked copying; select the text by hand.'
+- 'sin exceso'
++ 'no excess'
+- 'Calculadora de síntesis de CuONPs'
++ 'CuONP Synthesis Calculator'
+- '  note = {Aplicación web},'
++ '  note = {Web application},'
+- ' [aplicación web]. '
++ ' [web application]. '
+- 'Copiada'
++ 'Copied'
+- 'No se ha podido copiar'
++ 'Could not copy'
+- '. El exceso es lo que fija el pH final.'
++ '. The excess is what sets the final pH.'
