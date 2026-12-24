@@ -103,7 +103,7 @@ cuál: entonces hay que actualizar la tabla, nunca el archivo generado.
 
 ## Cómo citar
 
-Álvarez-Martínez FJ. Calculadora de síntesis de CuONPs [aplicación web]. 2026. <https://doi.org/10.5281/zenodo.25572530>
+Álvarez-Martínez FJ, Díaz-Puertas R. Calculadora de síntesis de CuONPs [aplicación web]. 2026. <https://doi.org/10.5281/zenodo.25572530>
 
 La página ofrece la cita en texto, BibTeX y RIS. Sale de los datos que hay al
 final de `index.html`, donde está el DOI de Zenodo en `DOI`. Ese DOI vale para
@@ -116,8 +116,9 @@ inglesa está en `en/tarjeta.png`.
 
 ## Créditos
 
-Herramienta de Francisco Javier Álvarez-Martínez, desarrollada con la
-colaboración de Rocío Díaz-Puertas.
+Los autores son Francisco Javier Álvarez-Martínez y Rocío Díaz-Puertas. La ha
+programado Francisco Javier Álvarez-Martínez, que responde del contenido, con
+ayuda de Claude, un modelo de inteligencia artificial de Anthropic.
 
 ## Licencia
 

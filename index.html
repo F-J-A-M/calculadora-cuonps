@@ -36,13 +36,13 @@
   "price": "0",
   "priceCurrency": "EUR"
  },
- "author": {
-  "@type": "Person",
-  "@id": "https://f-j-a-m.github.io/#person",
-  "name": "Francisco Javier Álvarez-Martínez",
-  "sameAs": "https://orcid.org/0000-0002-5275-1282"
- },
- "contributor": [
+ "author": [
+  {
+   "@type": "Person",
+   "@id": "https://f-j-a-m.github.io/#person",
+   "name": "Francisco Javier Álvarez-Martínez",
+   "sameAs": "https://orcid.org/0000-0002-5275-1282"
+  },
   {"@type": "Person", "name": "Rocío Díaz-Puertas"}
  ]
 }
@@ -289,9 +289,9 @@ pre.sheet{background:var(--card);border:1px solid var(--line);border-radius:10px
   <div class="card" id="citar" style="margin-top:22px">
    <h3 style="margin:0 0 8px;font-size:17px">Cómo citar</h3>
    <p class="hint" style="margin:0 0 6px">Si te resulta útil en una publicación, cítala así:</p>
-   <p style="margin:0 0 14px;font-size:15px;overflow-wrap:anywhere" id="citaT">Álvarez-Martínez FJ. Calculadora de síntesis de CuONPs [aplicación web]. 2026. <a href="https://f-j-a-m.github.io/calculadora-cuonps/">https://f-j-a-m.github.io/calculadora-cuonps/</a></p>
+   <p style="margin:0 0 14px;font-size:15px;overflow-wrap:anywhere" id="citaT">Álvarez-Martínez FJ, Díaz-Puertas R. Calculadora de síntesis de CuONPs [aplicación web]. 2026. <a href="https://f-j-a-m.github.io/calculadora-cuonps/">https://f-j-a-m.github.io/calculadora-cuonps/</a></p>
    <div class="row"><button type="button" class="ghost sm" data-cita="txt">Copiar la cita</button><button type="button" class="ghost sm" data-cita="bib">BibTeX</button><button type="button" class="ghost sm" data-cita="ris">RIS</button></div>
-   <p class="hint" id="creditos" style="margin:14px 0 0"><b>Créditos.</b> Herramienta desarrollada con la colaboración de Rocío Díaz-Puertas.</p>
+   <p class="hint" id="creditos" style="margin:14px 0 0"><b>Créditos.</b> Los autores de esta herramienta son Francisco Javier Álvarez-Martínez y Rocío Díaz-Puertas. La ha programado Francisco Javier Álvarez-Martínez, que responde del contenido, con ayuda de Claude, un modelo de inteligencia artificial de Anthropic.</p>
   </div>
   <p class="hint" style="margin:20px 0 0"><a href="https://f-j-a-m.github.io/" style="color:inherit">Francisco Javier Álvarez-Martínez</a> · Código abierto con <a style="color:inherit" href="LICENSE">licencia MIT</a>: esta página es un único archivo que puedes guardar, revisar y modificar.</p>
  </div>
@@ -627,10 +627,10 @@ if(window.claude?.hot?.ready)window.claude.hot.ready(start);else start({});
 (function(){
  var DOI='10.5281/zenodo.25572530',TITULO='Calculadora de síntesis de CuONPs',WEB='https://f-j-a-m.github.io/calculadora-cuonps/',ANIO='2026',clave='AlvarezMartinez2026CuONPs',
   dir=DOI?'https://doi.org/'+DOI:WEB,t=document.getElementById('citaT'),e=document.createElement('a'),
-  bib=['@misc{'+clave+',','  author = {Álvarez-Martínez, Francisco Javier},','  title = {{'+TITULO+'}},','  year = {'+ANIO+'},','  note = {Aplicación web},'].concat(DOI?['  doi = {'+DOI+'},']:[],['  url = {'+dir+'}','}','']).join('\n'),
-  ris=['TY  - COMP','AU  - Álvarez-Martínez, Francisco Javier','TI  - '+TITULO,'PY  - '+ANIO].concat(DOI?['DO  - '+DOI]:[],['UR  - '+dir,'ER  - ','']).join('\r\n');
+  bib=['@misc{'+clave+',','  author = {Álvarez-Martínez, Francisco Javier and Díaz-Puertas, Rocío},','  title = {{'+TITULO+'}},','  year = {'+ANIO+'},','  note = {Aplicación web},'].concat(DOI?['  doi = {'+DOI+'},']:[],['  url = {'+dir+'}','}','']).join('\n'),
+  ris=['TY  - COMP','AU  - Álvarez-Martínez, Francisco Javier','AU  - Díaz-Puertas, Rocío','TI  - '+TITULO,'PY  - '+ANIO].concat(DOI?['DO  - '+DOI]:[],['UR  - '+dir,'ER  - ','']).join('\r\n');
  e.href=dir;e.textContent=dir;e.style.color='inherit';
- t.textContent='Álvarez-Martínez FJ. '+TITULO+' [aplicación web]. '+ANIO+'. ';t.appendChild(e);
+ t.textContent='Álvarez-Martínez FJ, Díaz-Puertas R. '+TITULO+' [aplicación web]. '+ANIO+'. ';t.appendChild(e);
  document.getElementById('citar').addEventListener('click',function(ev){
   var b=ev.target.closest('[data-cita]');if(!b)return;
   if(b.dataset.cita==='txt'){

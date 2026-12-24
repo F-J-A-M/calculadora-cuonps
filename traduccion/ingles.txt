@@ -267,8 +267,8 @@ destino: en/index.html
 + >How to cite<
 - >Si te resulta útil en una publicación, cítala así:<
 + >If you find it useful in a publication, please cite it as:<
-- >Álvarez-Martínez FJ. Calculadora de síntesis de CuONPs [aplicación web]. 2026. <a href="https://f-j-a-m.github.io/calculadora-cuonps/">https://f-j-a-m.github.io/calculadora-cuonps/</a><
-+ >Álvarez-Martínez FJ. CuONP Synthesis Calculator [web application]. 2026. <a href="https://f-j-a-m.github.io/calculadora-cuonps/en/">https://f-j-a-m.github.io/calculadora-cuonps/en/</a><
+- >Álvarez-Martínez FJ, Díaz-Puertas R. Calculadora de síntesis de CuONPs [aplicación web]. 2026. <a href="https://f-j-a-m.github.io/calculadora-cuonps/">https://f-j-a-m.github.io/calculadora-cuonps/</a><
++ >Álvarez-Martínez FJ, Díaz-Puertas R. CuONP Synthesis Calculator [web application]. 2026. <a href="https://f-j-a-m.github.io/calculadora-cuonps/en/">https://f-j-a-m.github.io/calculadora-cuonps/en/</a><
 - >Copiar la cita<
 + >Copy citation<
 - ><a href="https://f-j-a-m.github.io/" style="color:inherit">Francisco Javier Álvarez-Martínez</a> · Código abierto con <a style="color:inherit" href="LICENSE">licencia MIT</a>: esta página es un único archivo que puedes guardar, revisar y modificar.<
@@ -483,10 +483,12 @@ destino: en/index.html
 + '. The excess is what sets the final pH.'
 
 # Créditos
-- ><b>Créditos.</b> Herramienta desarrollada con la colaboración de Rocío Díaz-Puertas.<
-+ ><b>Credits.</b> Developed in collaboration with Rocío Díaz-Puertas.<
+- ><b>Créditos.</b> Los autores de esta herramienta son Francisco Javier Álvarez-Martínez y Rocío Díaz-Puertas. La ha programado Francisco Javier Álvarez-Martínez, que responde del contenido, con ayuda de Claude, un modelo de inteligencia artificial de Anthropic.<
++ ><b>Credits.</b> The authors of this tool are Francisco Javier Álvarez-Martínez and Rocío Díaz-Puertas. Programmed by Francisco Javier Álvarez-Martínez, who is responsible for the content, with the help of Claude, an artificial intelligence model by Anthropic.<
 ~ Rocío Díaz-Puertas
 
 # Imagen al compartir el enlace
 - github.io/calculadora-cuonps/tarjeta.png
 + github.io/calculadora-cuonps/en/tarjeta.png
+~ Díaz-Puertas R
+~ Díaz-Puertas, Rocío
