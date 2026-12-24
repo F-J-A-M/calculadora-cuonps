@@ -15,6 +15,7 @@ authors:
       Sanitaria de Elche (IDiBE), Universidad Miguel Hernández (UMH)
   - family-names: Díaz-Puertas
     given-names: Rocío
+    orcid: https://orcid.org/0000-0002-3288-5697
 identifiers:
   - type: doi
     value: 10.5281/zenodo.25572530
@@ -23,5 +24,5 @@ doi: 10.5281/zenodo.25572530
 repository-code: https://github.com/F-J-A-M/calculadora-cuonps
 url: https://f-j-a-m.github.io/calculadora-cuonps/
 license: MIT
-version: 1.0.0
-date-released: '2026-12-23'
+version: 1.0.1
+date-released: '2026-12-24'
