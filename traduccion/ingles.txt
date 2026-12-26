@@ -12,6 +12,8 @@ destino: en/index.html
 + <meta property="og:url" content="https://f-j-a-m.github.io/calculadora-cuonps/en/">
 -  "url": "https://f-j-a-m.github.io/calculadora-cuonps/",
 +  "url": "https://f-j-a-m.github.io/calculadora-cuonps/en/",
+- <a href="https://f-j-a-m.github.io/es/">← Handlens</a>
++ <a href="https://f-j-a-m.github.io/">← Handlens</a>
 - <a href="en/" hreflang="en" lang="en">English</a>
 + <a href="../" hreflang="es" lang="es">Español</a>
 - WEB='https://f-j-a-m.github.io/calculadora-cuonps/'
@@ -271,8 +273,8 @@ destino: en/index.html
 + >Álvarez-Martínez FJ, Díaz-Puertas R. CuONP Synthesis Calculator [web application]. 2026. <a href="https://f-j-a-m.github.io/calculadora-cuonps/en/">https://f-j-a-m.github.io/calculadora-cuonps/en/</a><
 - >Copiar la cita<
 + >Copy citation<
-- ><a href="https://f-j-a-m.github.io/" style="color:inherit">Francisco Javier Álvarez-Martínez</a> · Código abierto con <a style="color:inherit" href="LICENSE">licencia MIT</a>: esta página es un único archivo que puedes guardar, revisar y modificar.<
-+ ><a href="https://f-j-a-m.github.io/en/" style="color:inherit">Francisco Javier Álvarez-Martínez</a> · Open source under the <a style="color:inherit" href="../LICENSE">MIT license</a>: this page is a single file you can save, inspect and modify.<
+- ><a href="https://f-j-a-m.github.io/es/" style="color:inherit">Handlens</a> · <a href="https://f-j-a-m.github.io/es/about/" style="color:inherit">Francisco Javier Álvarez-Martínez</a> · Código abierto con <a style="color:inherit" href="LICENSE">licencia MIT</a>: esta página es un único archivo que puedes guardar, revisar y modificar.<
++ ><a href="https://f-j-a-m.github.io/" style="color:inherit">Handlens</a> · <a href="https://f-j-a-m.github.io/about/" style="color:inherit">Francisco Javier Álvarez-Martínez</a> · Open source under the <a style="color:inherit" href="../LICENSE">MIT license</a>: this page is a single file you can save, inspect and modify.<
 - "name": "Calculadora de síntesis de CuONPs"
 + "name": "CuONP Synthesis Calculator"
 - "description": "Planifica síntesis de nanopartículas de óxido de cobre por precipitación: qué pesar, qué medir y qué anotar, con disoluciones madre, pH esperado, rendimiento y hoja de lote. Gratis, sin registro y sin que los datos salgan del navegador."

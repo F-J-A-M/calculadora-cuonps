@@ -4,6 +4,8 @@ Herramienta web para planificar síntesis de nanopartículas de óxido de cobre 
 precipitación con hidróxido sódico. Se indican el precursor, la concentración y
 el volumen, y devuelve todo lo que hay que pesar, medir y anotar.
 
+Forma parte de [Handlens](https://f-j-a-m.github.io/es/), una colección gratuita de herramientas web para investigar.
+
 ## Qué hace
 
 - **Disoluciones madre**: masa a pesar y volumen de enrase para la sal de cobre y
